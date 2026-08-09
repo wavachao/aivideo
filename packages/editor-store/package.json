@@ -9,10 +9,17 @@
       "default": "./dist/index.js"
     }
   },
+  "dependencies": {
+    "@scenesvg/schema": "workspace:*",
+    "zustand": "5.0.14"
+  },
+  "devDependencies": {
+    "@scenesvg/test-fixtures": "workspace:*"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --coverage",
     "typecheck": "tsc -p tsconfig.json"
   }
 }
