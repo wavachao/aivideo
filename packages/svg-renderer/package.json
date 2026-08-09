@@ -9,10 +9,20 @@
       "default": "./dist/index.js"
     }
   },
+  "dependencies": {
+    "@scenesvg/timeline": "workspace:*",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@scenesvg/test-fixtures": "workspace:*"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --coverage",
     "typecheck": "tsc -p tsconfig.json"
   }
 }

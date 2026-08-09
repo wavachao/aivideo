@@ -43,6 +43,7 @@ export interface EvaluatedNodeState {
   pathProgress?: number;
   textReveal?: number;
   numberValue?: number;
+  chartColors?: readonly string[];
 }
 
 export interface WorldTransform {

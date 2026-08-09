@@ -203,6 +203,44 @@ describe("evaluateFrame", () => {
     expect(Object.isFrozen(evaluated.nodes[0]?.state)).toBe(true);
   });
 
+  it("resolves chart series color tokens before rendering", () => {
+    const project = createMinimalProject();
+    const scene = project.scenes[0];
+    if (scene === undefined) {
+      throw new Error("Timeline fixture requires a scene.");
+    }
+    scene.nodes.push({
+      id: "chart-1",
+      type: "chart",
+      props: {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        opacity: 1,
+        width: 300,
+        height: 200,
+        chartType: "bar",
+        labels: ["A"],
+        series: [
+          {
+            id: "series-1",
+            label: "Value",
+            values: [4],
+            color: "brand.colors.accent",
+          },
+        ],
+        showLegend: false,
+      },
+      animations: [],
+    });
+    const chart = evaluateFrame({
+      project,
+      compositionId: "composition-1",
+      frame: 0,
+    }).nodes.find(({ id }) => id === "chart-1");
+    expect(chart?.state.chartColors).toEqual(["#3366FFFF"]);
+  });
+
   it("terminates deterministic world-transform resolution for group cycles", () => {
     const project = createMinimalProject();
     const scene = project.scenes[0];

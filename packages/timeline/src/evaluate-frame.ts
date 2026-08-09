@@ -58,6 +58,11 @@ const createState = (node: Node, brand: BrandTokens): EvaluatedNodeState => {
   if ("pathProgress" in node.props && node.props.pathProgress !== undefined) {
     state.pathProgress = node.props.pathProgress;
   }
+  if (node.type === "chart") {
+    state.chartColors = node.props.series.map(({ color }) =>
+      resolveColor(color, brand),
+    );
+  }
   return state;
 };
 
