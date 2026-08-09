@@ -7,6 +7,7 @@ import "./styles/tokens.css";
 import "./styles/global.css";
 import "./styles/editor.css";
 import "./styles/inspector.css";
+import "./styles/timeline.css";
 
 const root = document.querySelector<HTMLElement>("#root");
 

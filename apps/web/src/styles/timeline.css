@@ -1,0 +1,117 @@
+.timeline {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 12px 18px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 18px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  background: #0c111d;
+}
+.timeline-sidebar {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-content: start;
+  gap: 6px;
+  overflow-y: auto;
+}
+.timeline-sidebar > button:first-child {
+  width: 34px;
+  height: 34px;
+  grid-row: span 2;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.preset-controls {
+  display: flex;
+  gap: 5px;
+}
+.preset-controls select,
+.preset-controls button,
+.timeline-sidebar > button:not(:first-child) {
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #090e19;
+  color: var(--muted-strong);
+  font-size: 0.66rem;
+}
+.timeline-sidebar > button:not(:first-child) {
+  grid-column: 2;
+  text-align: left;
+}
+.timeline-sidebar > button[aria-pressed="true"] {
+  border-color: #8067ff;
+  color: var(--ink);
+}
+.timeline-main {
+  min-width: 0;
+  overflow-y: auto;
+}
+.playhead-control {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+.playhead-control input {
+  accent-color: var(--accent-bright);
+}
+.animation-lane {
+  margin-top: 9px;
+  display: flex;
+  gap: 8px;
+}
+.animation-block {
+  min-width: 250px;
+  padding: 8px;
+  border: 1px solid #8067ff66;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #765aff44, #43349933);
+}
+.animation-block header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.65rem;
+}
+.animation-block header strong {
+  margin-right: auto;
+}
+.animation-block button {
+  border: 0;
+  background: transparent;
+  color: var(--muted-strong);
+  cursor: pointer;
+  font-size: 0.62rem;
+}
+.animation-range {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.animation-range input {
+  padding-block: 4px;
+}
+.property-row {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+  color: var(--accent-bright);
+  font: 0.65rem monospace;
+}
+@media (max-width: 800px) {
+  .timeline {
+    grid-template-columns: 130px minmax(420px, 1fr);
+  }
+  .preset-controls {
+    flex-direction: column;
+  }
+}

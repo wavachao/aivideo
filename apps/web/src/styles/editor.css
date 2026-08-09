@@ -1,7 +1,7 @@
 .editor-shell {
   height: 100vh;
   display: grid;
-  grid-template: 68px 1fr 168px / 250px minmax(360px, 1fr) 280px;
+  grid-template: 68px 1fr 220px / 250px minmax(360px, 1fr) 280px;
   overflow: hidden;
   background: #080c15;
 }
@@ -282,7 +282,7 @@
 }
 @media (max-width: 1000px) and (min-width: 801px) {
   .editor-shell {
-    grid-template: 68px 1fr 168px / 190px minmax(300px, 1fr) 210px;
+    grid-template: 68px 1fr 220px / 190px minmax(300px, 1fr) 210px;
   }
   .scene-card {
     grid-template-columns: 34px 1fr;
@@ -295,7 +295,7 @@
 @media (max-width: 800px) {
   .editor-shell {
     overflow: auto;
-    grid-template: 64px minmax(520px, 1fr) 130px / 88px minmax(300px, 1fr);
+    grid-template: 64px minmax(520px, 1fr) 210px / 88px minmax(300px, 1fr);
   }
   .editor-header {
     grid-column: 1 / -1;

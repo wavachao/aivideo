@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { ReorderScenesCommand, type EditorStore } from "@scenesvg/editor-store";
-import type { Project, Scene } from "@scenesvg/schema";
+import type { Project } from "@scenesvg/schema";
 
 import { CanvasStage } from "../canvas/canvas-stage.js";
 import { Inspector } from "../inspector/inspector.js";
+import { usePlayback } from "../player/use-playback.js";
 import { SceneList } from "../scenes/scene-list.js";
+import { Timeline } from "../timeline/timeline.js";
 import { useEditorStore } from "./editor-provider.js";
 
 interface EditorLayoutProps {
@@ -57,28 +59,6 @@ const EditorHeader = ({
   </header>
 );
 
-const Timeline = ({
-  scene,
-  frame,
-}: {
-  readonly scene: Scene | undefined;
-  readonly frame: number;
-}) => (
-  <section className="timeline-placeholder" aria-label="时间轴">
-    <div className="timeline-controls">
-      <button type="button" aria-label="播放">
-        ▶
-      </button>
-      <strong>{String(frame).padStart(4, "0")}f</strong>
-    </div>
-    <div className="timeline-track">
-      <span>
-        {scene?.purpose} · {scene?.templateId}
-      </span>
-    </div>
-  </section>
-);
-
 const sceneStartFrame = (
   project: Project,
   sceneIds: readonly string[],
@@ -107,11 +87,20 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify(project));
   }, [project, storageKey]);
+  const totalFrames =
+    composition?.sceneIds.reduce(
+      (sum, id) =>
+        sum +
+        (project.scenes.find((scene) => scene.id === id)?.durationFrames ?? 0),
+      0,
+    ) ?? 1;
+  const playback = usePlayback({
+    fps: project.fps,
+    totalFrames,
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches,
+  });
   if (composition === undefined) return null;
-  const selectedScene = project.scenes.find(({ id }) => id === selectedSceneId);
-  const start = sceneStartFrame(project, composition.sceneIds, selectedSceneId);
-  const frame =
-    start + Math.min(18, Math.max(0, (selectedScene?.durationFrames ?? 1) - 1));
   return (
     <div className="editor-shell">
       <EditorHeader
@@ -125,14 +114,25 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
       <SceneList
         scenes={project.scenes}
         selectedSceneId={selectedSceneId}
-        onSelect={setSelectedSceneId}
+        onSelect={(sceneId) => {
+          setSelectedSceneId(sceneId);
+          playback.seek(
+            sceneStartFrame(project, composition.sceneIds, sceneId),
+          );
+        }}
         onReorder={(sceneIds) => {
           execute(new ReorderScenesCommand(sceneIds));
         }}
       />
-      <CanvasStage compositionId={composition.id} frame={frame} />
+      <CanvasStage compositionId={composition.id} frame={playback.frame} />
       <Inspector />
-      <Timeline scene={selectedScene} frame={frame} />
+      <Timeline
+        compositionId={composition.id}
+        frame={playback.frame}
+        onSeek={playback.seek}
+        isPlaying={playback.isPlaying}
+        onTogglePlay={playback.isPlaying ? playback.pause : playback.play}
+      />
       <output data-testid="project-json" hidden>
         {JSON.stringify(project)}
       </output>
