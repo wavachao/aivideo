@@ -1,6 +1,7 @@
 export const editorStorePackageVersion = "0.0.0" as const;
 
 export * from "./commands/reorder-scenes.js";
+export * from "./commands/node-actions.js";
 export * from "./commands/resize-scene.js";
 export * from "./commands/update-node.js";
 export * from "./errors.js";

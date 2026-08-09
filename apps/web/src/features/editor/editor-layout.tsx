@@ -3,6 +3,7 @@ import { ReorderScenesCommand, type EditorStore } from "@scenesvg/editor-store";
 import type { Project, Scene } from "@scenesvg/schema";
 
 import { CanvasStage } from "../canvas/canvas-stage.js";
+import { Inspector } from "../inspector/inspector.js";
 import { SceneList } from "../scenes/scene-list.js";
 import { useEditorStore } from "./editor-provider.js";
 
@@ -56,35 +57,26 @@ const EditorHeader = ({
   </header>
 );
 
-const EditorPanels = ({
+const Timeline = ({
   scene,
   frame,
 }: {
   readonly scene: Scene | undefined;
   readonly frame: number;
 }) => (
-  <>
-    <aside className="inspector" aria-label="属性检查器">
-      <div className="panel-heading">
-        <span>属性</span>
-        <span>{scene?.purpose}</span>
-      </div>
-      <p className="panel-empty">选择画布中的元素以编辑属性。</p>
-    </aside>
-    <section className="timeline-placeholder" aria-label="时间轴">
-      <div className="timeline-controls">
-        <button type="button" aria-label="播放">
-          ▶
-        </button>
-        <strong>{String(frame).padStart(4, "0")}f</strong>
-      </div>
-      <div className="timeline-track">
-        <span>
-          {scene?.purpose} · {scene?.templateId}
-        </span>
-      </div>
-    </section>
-  </>
+  <section className="timeline-placeholder" aria-label="时间轴">
+    <div className="timeline-controls">
+      <button type="button" aria-label="播放">
+        ▶
+      </button>
+      <strong>{String(frame).padStart(4, "0")}f</strong>
+    </div>
+    <div className="timeline-track">
+      <span>
+        {scene?.purpose} · {scene?.templateId}
+      </span>
+    </div>
+  </section>
 );
 
 const sceneStartFrame = (
@@ -139,7 +131,8 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
         }}
       />
       <CanvasStage compositionId={composition.id} frame={frame} />
-      <EditorPanels scene={selectedScene} frame={frame} />
+      <Inspector />
+      <Timeline scene={selectedScene} frame={frame} />
       <output data-testid="project-json" hidden>
         {JSON.stringify(project)}
       </output>

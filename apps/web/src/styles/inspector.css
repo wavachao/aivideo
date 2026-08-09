@@ -1,0 +1,139 @@
+.inspector {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.inspector-section {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inspector-section h2 {
+  margin: 0 0 11px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.inspector-field {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.inspector-field-wide {
+  grid-column: 1 / -1;
+}
+.inspector-field input,
+.inspector-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: 0;
+  background: #090e19;
+  color: var(--ink);
+  font-size: 0.76rem;
+}
+.inspector-field textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+.inspector-field input:focus,
+.inspector-field textarea:focus {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 2px #8067ff33;
+}
+.inspector-field small,
+.inspector-error {
+  color: #ff9caf;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.inspector-error {
+  padding: 9px;
+  border: 1px solid #ff758f55;
+  border-radius: 8px;
+  background: #ff496011;
+  font-size: 0.72rem;
+}
+.color-control {
+  position: relative;
+}
+.color-control i {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 8px;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #ffffff44;
+  border-radius: 4px;
+  transform: translateY(-50%);
+}
+.color-control input {
+  padding-left: 30px;
+}
+.layer-list {
+  max-height: 170px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.layer-list button {
+  width: 100%;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted-strong);
+  cursor: pointer;
+  text-align: left;
+}
+.layer-list button[aria-pressed="true"] {
+  border-color: #8067ff66;
+  background: #8067ff1c;
+  color: var(--ink);
+}
+.layer-list small {
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+.layer-action-bar {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.layer-action-bar button {
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #ffffff08;
+  color: var(--muted-strong);
+  cursor: pointer;
+  font-size: 0.68rem;
+}
+.layer-action-bar button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (max-width: 1000px) and (min-width: 801px) {
+  .inspector-grid {
+    grid-template-columns: 1fr;
+  }
+  .layer-action-bar {
+    grid-template-columns: 1fr;
+  }
+}

@@ -6,6 +6,7 @@ import { App } from "./app.js";
 import "./styles/tokens.css";
 import "./styles/global.css";
 import "./styles/editor.css";
+import "./styles/inspector.css";
 
 const root = document.querySelector<HTMLElement>("#root");
 
