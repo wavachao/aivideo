@@ -2,6 +2,7 @@ import multipart from "@fastify/multipart";
 import fastify, { LogController, type FastifyInstance } from "fastify";
 
 import type { AssetService } from "./assets/asset-service.js";
+import type { AiDependencies } from "./ai/ai-dependencies.js";
 import { registerErrorHandler } from "./http/error-handler.js";
 import {
   createRequestIdFactory,
@@ -13,6 +14,7 @@ import {
 } from "./routes/health.js";
 import { registerAssetRoutes } from "./routes/assets.js";
 import { registerProjectRoutes } from "./routes/projects.js";
+import { registerStoryPlanRoutes } from "./routes/story-plan.js";
 import type { ProjectService } from "./projects/project-service.js";
 
 export interface AppDependencies {
@@ -20,6 +22,7 @@ export interface AppDependencies {
   readonly projects?: ProjectService;
   readonly close?: () => Promise<void>;
   readonly assets?: AssetService;
+  readonly ai?: AiDependencies;
 }
 
 export const buildApp = (dependencies: AppDependencies): FastifyInstance => {
@@ -39,6 +42,8 @@ export const buildApp = (dependencies: AppDependencies): FastifyInstance => {
   }
   if (dependencies.projects !== undefined)
     registerProjectRoutes(app, dependencies.projects);
+  if (dependencies.ai !== undefined)
+    registerStoryPlanRoutes(app, dependencies.ai.storyPlans);
   if (dependencies.close !== undefined)
     app.addHook("onClose", dependencies.close);
   return app;

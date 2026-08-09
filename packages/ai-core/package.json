@@ -12,7 +12,16 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --coverage",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@scenesvg/schema": "workspace:*",
+    "@scenesvg/templates": "workspace:*",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@scenesvg/test-fixtures": "workspace:*",
+    "@types/node": "26.2.0"
   }
 }

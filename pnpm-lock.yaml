@@ -41,6 +41,9 @@ importers:
       '@fastify/multipart':
         specifier: ^10.1.0
         version: 10.1.0
+      '@scenesvg/ai-core':
+        specifier: workspace:*
+        version: link:../../packages/ai-core
       '@scenesvg/asset-security':
         specifier: workspace:*
         version: link:../../packages/asset-security
@@ -130,7 +133,24 @@ importers:
         specifier: 8.2.1
         version: 8.2.1(@types/node@26.2.0)
 
-  packages/ai-core: {}
+  packages/ai-core:
+    dependencies:
+      '@scenesvg/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@scenesvg/templates':
+        specifier: workspace:*
+        version: link:../templates
+      zod:
+        specifier: 4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@scenesvg/test-fixtures':
+        specifier: workspace:*
+        version: link:../test-fixtures
+      '@types/node':
+        specifier: 26.2.0
+        version: 26.2.0
 
   packages/asset-security:
     dependencies:

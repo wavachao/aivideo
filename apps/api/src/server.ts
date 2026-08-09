@@ -1,7 +1,9 @@
 import { connect } from "node:net";
 
 import { S3Client } from "@aws-sdk/client-s3";
+import { FakeAiProvider } from "@scenesvg/ai-core";
 
+import { createAiDependencies } from "./ai/ai-dependencies.js";
 import { buildApp } from "./app.js";
 import { AssetService } from "./assets/asset-service.js";
 import { S3AssetStore } from "./assets/asset-store.js";
@@ -41,12 +43,19 @@ const objectClient = new S3Client({
     secretAccessKey: config.objectStoreSecretKey,
   },
 });
+const projects = new ProjectService(new PostgresProjectRepository(database));
 const app = buildApp({
   health: {
     database: () => database.pool.query("select 1").then(() => undefined),
     objectStore: tcpCheck(config.objectStoreEndpoint, 9000),
   },
-  projects: new ProjectService(new PostgresProjectRepository(database)),
+  projects,
+  ai: createAiDependencies(
+    new FakeAiProvider(),
+    async (workspaceId, projectId) => {
+      await projects.get(workspaceId, projectId);
+    },
+  ),
   assets: new AssetService(
     new S3AssetStore(objectClient, config.objectStoreBucket),
   ),
