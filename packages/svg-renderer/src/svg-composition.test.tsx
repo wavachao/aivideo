@@ -66,6 +66,29 @@ describe("SvgComposition", () => {
     expect(exported).not.toContain("data-editor-handle");
   });
 
+  it("wraps text into deterministic tspans within maxWidth", () => {
+    const text = nodes().find(({ id }) => id === "text-1");
+    if (text?.type !== "text")
+      throw new Error("Renderer fixture requires text.");
+    const wrapped = {
+      ...text,
+      props: {
+        ...text.props,
+        text: "结构化场景需要稳定自动换行",
+        maxWidth: 128,
+      },
+    };
+    const markup = renderToStaticMarkup(
+      createElement(SvgComposition, {
+        value: composition([wrapped]),
+        mode: "preview",
+      }),
+    );
+    expect(markup.match(/<tspan/g)).toHaveLength(4);
+    expect(markup).toContain('x="0" dy="0"');
+    expect(markup).toContain('dy="38.4"');
+  });
+
   it("renders alignment, asset, path, image and chart variants", () => {
     const source = nodes();
     const text = source.find(({ id }) => id === "text-1");

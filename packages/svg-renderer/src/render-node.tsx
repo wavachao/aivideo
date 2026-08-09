@@ -57,6 +57,44 @@ const paintProps = (node: EvaluatedNode) => ({
   stroke: node.state.stroke ?? "none",
 });
 
+const characterWidth = (character: string, fontSize: number): number => {
+  if (/\s/u.test(character)) return fontSize * 0.33;
+  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
+    character,
+  )
+    ? fontSize
+    : fontSize * 0.55;
+};
+
+const wrapTextLines = (
+  text: string,
+  fontSize: number,
+  maxWidth: number,
+): readonly string[] => {
+  const lines: string[] = [];
+  let line = "";
+  let width = 0;
+  for (const character of text) {
+    if (character === "\n") {
+      lines.push(line);
+      line = "";
+      width = 0;
+      continue;
+    }
+    const nextWidth = characterWidth(character, fontSize);
+    if (line.length > 0 && width + nextWidth > maxWidth) {
+      lines.push(line.trimEnd());
+      line = character.trimStart();
+      width = line.length === 0 ? 0 : nextWidth;
+    } else {
+      line += character;
+      width += nextWidth;
+    }
+  }
+  lines.push(line);
+  return lines;
+};
+
 const renderText = (
   node: Extract<EvaluatedNode, { type: "text" }>,
   context: RenderContext,
@@ -77,7 +115,21 @@ const renderText = (
             ? "middle"
             : "end",
     },
-    node.props.text,
+    wrapTextLines(
+      node.props.text,
+      node.props.fontSize,
+      node.props.maxWidth,
+    ).map((line, index) =>
+      createElement(
+        "tspan",
+        {
+          key: index,
+          x: 0,
+          dy: index === 0 ? 0 : node.props.fontSize * node.props.lineHeight,
+        },
+        line,
+      ),
+    ),
   );
 
 const renderShape = (

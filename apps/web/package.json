@@ -6,7 +6,9 @@
   "dependencies": {
     "@scenesvg/editor-store": "workspace:*",
     "@scenesvg/schema": "workspace:*",
+    "@scenesvg/svg-renderer": "workspace:*",
     "@scenesvg/templates": "workspace:*",
+    "@scenesvg/timeline": "workspace:*",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-router-dom": "7.18.2",

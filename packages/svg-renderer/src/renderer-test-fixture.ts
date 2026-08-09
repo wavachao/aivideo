@@ -34,7 +34,7 @@ export const rendererNodes = (): EvaluatedNode[] =>
         lineHeight: 1.2,
         letterSpacing: 0,
         textAlign: "start",
-        maxWidth: 300,
+        maxWidth: 1_000,
       },
       state: baseState,
       worldTransform,
