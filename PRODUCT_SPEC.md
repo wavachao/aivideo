@@ -6,6 +6,8 @@
 > 定位：用 AI 把文字内容变成可逐层编辑、可稳定导出的 SVG 信息动态图  
 > 目标读者：产品、设计、前端、后端、AI 工程、测试与商业团队
 
+> 工程执行入口：本文件是产品与架构设计基线；编码 Agent 必须同时遵循 [`docs/EXECUTION_SPEC.md`](./docs/EXECUTION_SPEC.md) 和 [`docs/plans/README.md`](./docs/plans/README.md)。
+
 ---
 
 ## 0. 执行摘要
@@ -850,4 +852,3 @@ P0 推荐软限制：
 17. [MDN：WebCodecs API](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API)
 18. [MDN：OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas)
 19. [DOMPurify 官方仓库](https://github.com/cure53/DOMPurify)
-
