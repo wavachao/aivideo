@@ -73,7 +73,18 @@ importers:
         specifier: 19.2.4
         version: 19.2.4(@types/react@19.2.18)
 
-  packages/templates: {}
+  packages/templates:
+    dependencies:
+      '@scenesvg/schema':
+        specifier: workspace:*
+        version: link:../schema
+      zod:
+        specifier: 4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@scenesvg/test-fixtures':
+        specifier: workspace:*
+        version: link:../test-fixtures
 
   packages/test-fixtures:
     dependencies:
