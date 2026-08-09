@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalPassThroughEnv": ["CI", "TEMP", "TMP", "TMPDIR", "TZ"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

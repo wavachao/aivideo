@@ -63,6 +63,9 @@ importers:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
     devDependencies:
+      '@scenesvg/schema':
+        specifier: workspace:*
+        version: link:../schema
       '@scenesvg/test-fixtures':
         specifier: workspace:*
         version: link:../test-fixtures

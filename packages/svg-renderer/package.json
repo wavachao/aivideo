@@ -15,6 +15,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@scenesvg/schema": "workspace:*",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "@scenesvg/test-fixtures": "workspace:*"
