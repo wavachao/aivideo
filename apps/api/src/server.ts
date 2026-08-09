@@ -1,6 +1,10 @@
 import { connect } from "node:net";
 
+import { S3Client } from "@aws-sdk/client-s3";
+
 import { buildApp } from "./app.js";
+import { AssetService } from "./assets/asset-service.js";
+import { S3AssetStore } from "./assets/asset-store.js";
 import { loadConfig } from "./config.js";
 import { createDatabaseClient } from "./db/client.js";
 import { PostgresProjectRepository } from "./projects/project-repository.js";
@@ -28,13 +32,28 @@ const tcpCheck = (value: string, defaultPort: number): DependencyCheck => {
 
 const config = loadConfig(process.env);
 const database = createDatabaseClient(config.databaseUrl);
+const objectClient = new S3Client({
+  endpoint: config.objectStoreEndpoint,
+  forcePathStyle: true,
+  region: "us-east-1",
+  credentials: {
+    accessKeyId: config.objectStoreAccessKey,
+    secretAccessKey: config.objectStoreSecretKey,
+  },
+});
 const app = buildApp({
   health: {
     database: () => database.pool.query("select 1").then(() => undefined),
     objectStore: tcpCheck(config.objectStoreEndpoint, 9000),
   },
   projects: new ProjectService(new PostgresProjectRepository(database)),
-  close: database.close,
+  assets: new AssetService(
+    new S3AssetStore(objectClient, config.objectStoreBucket),
+  ),
+  close: async () => {
+    await database.close();
+    objectClient.destroy();
+  },
 });
 
 await app.listen({ host: config.host, port: config.port });

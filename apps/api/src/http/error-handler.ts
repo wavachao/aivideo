@@ -7,6 +7,7 @@ export type ApiErrorCode =
   | "DEPENDENCY_UNAVAILABLE"
   | "PROJECT_NOT_FOUND"
   | "PROJECT_REVISION_CONFLICT"
+  | "ASSET_REJECTED"
   | "INTERNAL_ERROR";
 
 export class AppError extends Error {

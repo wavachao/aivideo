@@ -1,0 +1,47 @@
+import { PutObjectCommand, type S3Client } from "@aws-sdk/client-s3";
+
+export interface StoredAssetInput {
+  readonly key: string;
+  readonly bytes: Uint8Array;
+  readonly mediaType: string;
+}
+
+export interface AssetStore {
+  put(input: StoredAssetInput): Promise<void>;
+}
+
+export class InMemoryAssetStore implements AssetStore {
+  private readonly objects = new Map<string, Buffer>();
+
+  put(input: StoredAssetInput): Promise<void> {
+    this.objects.set(input.key, Buffer.from(input.bytes));
+    return Promise.resolve();
+  }
+
+  keys(): string[] {
+    return [...this.objects.keys()].sort();
+  }
+
+  read(key: string): Buffer | undefined {
+    const value = this.objects.get(key);
+    return value === undefined ? undefined : Buffer.from(value);
+  }
+}
+
+export class S3AssetStore implements AssetStore {
+  constructor(
+    private readonly client: S3Client,
+    private readonly bucket: string,
+  ) {}
+
+  async put(input: StoredAssetInput): Promise<void> {
+    await this.client.send(
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: input.key,
+        Body: input.bytes,
+        ContentType: input.mediaType,
+      }),
+    );
+  }
+}

@@ -32,6 +32,15 @@ services:
     volumes:
       - scenesvg-objects:/data
 
+  object-store-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    depends_on:
+      object-store:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "mc alias set local http://object-store:9000 scenesvg scenesvg-local-secret &&
+      mc mb --ignore-existing local/scenesvg-assets"
+
 volumes:
   scenesvg-objects:
   scenesvg-postgres:

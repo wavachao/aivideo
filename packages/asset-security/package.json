@@ -12,7 +12,15 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --coverage",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.13",
+    "jsdom": "30.0.1"
+  },
+  "devDependencies": {
+    "@scenesvg/test-fixtures": "workspace:*",
+    "@types/jsdom": "^30.0.0"
   }
 }

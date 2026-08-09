@@ -20,7 +20,7 @@
     "infra:down": "sh infra/test-postgres.sh down",
     "infra:up": "sh infra/test-postgres.sh up",
     "test:e2e": "turbo run test:e2e",
-    "test:security": "vitest run tests/security",
+    "test:security": "pnpm --filter @scenesvg/asset-security test",
     "test:render": "vitest run tests/render",
     "test:visual": "vitest run tests/visual"
   },

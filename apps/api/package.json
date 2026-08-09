@@ -12,6 +12,9 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1106.0",
+    "@fastify/multipart": "^10.1.0",
+    "@scenesvg/asset-security": "workspace:*",
     "@scenesvg/schema": "workspace:*",
     "drizzle-orm": "^0.45.2",
     "fastify": "^5.11.3",

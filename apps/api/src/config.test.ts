@@ -8,12 +8,17 @@ describe("loadConfig", () => {
       loadConfig({
         DATABASE_URL: "postgresql://localhost/scenesvg",
         OBJECT_STORE_ENDPOINT: "http://localhost:9000",
+        OBJECT_STORE_ACCESS_KEY: "scenesvg",
+        OBJECT_STORE_SECRET_KEY: "local-secret",
       }),
     ).toEqual({
       host: "127.0.0.1",
       port: 3001,
       databaseUrl: "postgresql://localhost/scenesvg",
       objectStoreEndpoint: "http://localhost:9000",
+      objectStoreBucket: "scenesvg-assets",
+      objectStoreAccessKey: "scenesvg",
+      objectStoreSecretKey: "local-secret",
     });
   });
 
