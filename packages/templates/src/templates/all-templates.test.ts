@@ -1,0 +1,156 @@
+import {
+  ProjectSchema,
+  type BrandTokens,
+  type Project,
+} from "@scenesvg/schema";
+import { describe, expect, it } from "vitest";
+
+import { getTemplate, safeRect, templateIds } from "../index.js";
+
+const brand: BrandTokens = {
+  colors: {
+    background: "#080C18FF",
+    surface: "#172033FF",
+    textPrimary: "#FFFFFFFF",
+    textSecondary: "#AAB5CAFF",
+    accent: "#7C5CFFFF",
+    positive: "#22CC99FF",
+    warning: "#FFAA44FF",
+  },
+  fonts: { display: "Inter", body: "Inter", numeric: "IBM Plex Mono" },
+  radius: 16,
+};
+const ratios = [
+  { width: 1080, height: 1920 },
+  { width: 1920, height: 1080 },
+  { width: 1080, height: 1080 },
+] as const;
+const content = [
+  "清晰的短标题",
+  "A long English title that remains editable and reports overflow explicitly when it cannot fit safely",
+] as const;
+const sharedSlots = (title: string) => ({
+  title,
+  subtitle: title,
+  quote: title,
+  author: "SceneSVG",
+  cta: "开始创作",
+  item1: title,
+  item2: title,
+  item3: title,
+  label: title,
+  value: 42,
+  labels: "一,二,三",
+  values: [12, 24, 36],
+});
+
+const slots = (templateId: (typeof templateIds)[number], title: string) => {
+  if (templateId === "hook-title")
+    return { eyebrow: "NEW", title, subtitle: title };
+  if (templateId === "kpi") return { label: title, value: 42, context: title };
+  if (templateId === "three-point-list")
+    return { title, item1: title, item2: title, item3: title };
+  return sharedSlots(title);
+};
+
+describe("all MVP templates", () => {
+  it("covers 12 templates across ratios and multilingual content", () => {
+    expect(templateIds).toHaveLength(12);
+    for (const templateId of templateIds)
+      for (const ratio of ratios)
+        for (const title of content) {
+          const scene = getTemplate(templateId).create({
+            sceneId: `scene-${templateId}-${String(ratio.width)}-${String(title.length)}`,
+            composition: ratio,
+            slots: slots(templateId, title),
+            brand,
+          });
+          const project: Project = {
+            schemaVersion: 1,
+            id: `project-${templateId}-${String(ratio.width)}-${String(title.length)}`,
+            title,
+            revision: 0,
+            fps: 30,
+            brand,
+            compositions: [
+              {
+                id: `composition-${templateId}-${String(ratio.width)}-${String(title.length)}`,
+                ...ratio,
+                sceneIds: [scene.id],
+              },
+            ],
+            scenes: [scene],
+            assets: [],
+            sourceFacts: [],
+          };
+          expect(ProjectSchema.safeParse(project).success).toBe(true);
+          const safe = safeRect(ratio);
+          expect(
+            scene.nodes
+              .filter(({ name }) => name !== "Background")
+              .every(({ props }) => props.x >= safe.x && props.y >= safe.y),
+          ).toBe(true);
+          expect(
+            scene.nodes
+              .filter((node) => node.type === "text")
+              .every((node) => node.props.fontSize >= 32),
+          ).toBe(true);
+        }
+  });
+
+  it("keeps chart source data semantic", () => {
+    for (const id of ["bar-chart", "line-chart", "donut-chart"]) {
+      const scene = getTemplate(id).create({
+        sceneId: `scene-${id}`,
+        composition: ratios[2],
+        slots: slots(id as (typeof templateIds)[number], "趋势"),
+        brand,
+      });
+      expect(
+        scene.nodes.some(
+          (node) =>
+            node.type === "chart" &&
+            (node.props.series[0]?.values.length ?? 0) > 0,
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it("stacks card layouts vertically in portrait compositions", () => {
+    const portrait = getTemplate("comparison").create({
+      sceneId: "scene-comparison-portrait",
+      composition: ratios[0],
+      slots: sharedSlots("Portrait comparison"),
+      brand,
+    });
+    const landscape = getTemplate("comparison").create({
+      sceneId: "scene-comparison-landscape",
+      composition: ratios[1],
+      slots: sharedSlots("Landscape comparison"),
+      brand,
+    });
+    const portraitCards = portrait.nodes.filter(
+      (node) => node.type === "rect" && node.name?.startsWith("Card") === true,
+    );
+    const landscapeCards = landscape.nodes.filter(
+      (node) => node.type === "rect" && node.name?.startsWith("Card") === true,
+    );
+
+    expect(new Set(portraitCards.map(({ props }) => props.x)).size).toBe(1);
+    expect(new Set(portraitCards.map(({ props }) => props.y)).size).toBe(3);
+    expect(new Set(landscapeCards.map(({ props }) => props.x)).size).toBe(3);
+    expect(new Set(landscapeCards.map(({ props }) => props.y)).size).toBe(1);
+  });
+
+  it("provides safe deterministic defaults for optional generic slots", () => {
+    for (const id of ["comparison", "quote", "bar-chart"] as const) {
+      const scene = getTemplate(id).create({
+        sceneId: `scene-default-${id}`,
+        composition: ratios[0],
+        slots: { title: "Defaults" },
+        brand,
+      });
+      expect(scene.nodes.length).toBeGreaterThan(2);
+    }
+  });
+});

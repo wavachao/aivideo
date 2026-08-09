@@ -180,6 +180,22 @@
   display: flex;
   gap: 8px;
 }
+.composition-switcher {
+  display: flex;
+  gap: 4px;
+}
+.composition-switcher button {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff08;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+.composition-switcher button[aria-pressed="true"] {
+  border-color: var(--accent-bright);
+  color: var(--ink);
+}
 .history-actions .button {
   min-height: 36px;
   padding-inline: 12px;

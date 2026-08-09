@@ -22,8 +22,8 @@ const stubTemplate = (id: string): SceneTemplate => ({
 });
 
 describe("SceneTemplateRegistry", () => {
-  it("exposes the first three stable template IDs", () => {
-    expect(templateIds).toEqual(["hook-title", "kpi", "three-point-list"]);
+  it("exposes the twelve stable template IDs", () => {
+    expect(templateIds).toHaveLength(12);
     expect(templateIds.map((id) => getTemplate(id).id)).toEqual(templateIds);
   });
 

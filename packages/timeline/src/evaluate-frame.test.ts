@@ -96,6 +96,42 @@ describe("evaluateFrame", () => {
     expect(evaluated.nodes[0]?.state.fill).toBe("#3366FFFF");
   });
 
+  it("applies composition-scoped layout overrides before animation evaluation", () => {
+    const project = createMinimalProject();
+    firstNode(project).animations.push({
+      property: "position",
+      keyframes: [
+        { frame: 0, value: [100, 200] },
+        { frame: 10, value: [200, 300] },
+      ],
+    });
+    project.layoutOverrides = [
+      {
+        compositionId: "composition-1",
+        nodeId: "rect-1",
+        props: { x: 240, y: 360, width: 500 },
+      },
+    ];
+    const evaluated = evaluateFrame({
+      project,
+      compositionId: "composition-1",
+      frame: 0,
+    });
+    expect(evaluated.nodes[0]?.state.position).toEqual([240, 360]);
+    expect(evaluated.nodes[0]?.props).toMatchObject({ width: 500 });
+    project.layoutOverrides = [
+      {
+        compositionId: "composition-1",
+        nodeId: "rect-1",
+        props: { width: 480 },
+      },
+    ];
+    expect(
+      evaluateFrame({ project, compositionId: "composition-1", frame: 0 })
+        .nodes[0]?.state.position,
+    ).toEqual([100, 200]);
+  });
+
   it("composes group transforms into child world transforms", () => {
     const project = createMinimalProject();
     const scene = project.scenes.at(0);

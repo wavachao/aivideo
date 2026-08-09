@@ -382,6 +382,9 @@ const GOLDEN_PROJECT: Project = {
       needsVerification: false,
     },
   ],
+  audioTracks: [],
+  captions: [],
+  layoutOverrides: [],
 };
 
 export const createGoldenProject = (): Project =>

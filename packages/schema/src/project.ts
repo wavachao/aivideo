@@ -4,6 +4,7 @@ import { SceneSvgValidationError, validationIssuesFromZod } from "./errors.js";
 import { SceneSchema } from "./nodes.js";
 import {
   BrandTokensSchema,
+  frameSchema,
   idSchema,
   positiveDimensionSchema,
 } from "./primitives.js";
@@ -35,6 +36,51 @@ const sourceFactSchema = z
   })
   .strict();
 
+const audioTrackSchema = z
+  .object({
+    id: idSchema,
+    assetId: idSchema.optional(),
+    fileName: z.string().min(1).max(512),
+    mediaType: z.string().min(1).max(128),
+    byteLength: z.number().int().nonnegative().max(100_000_000),
+    startFrame: frameSchema,
+    durationFrames: frameSchema.positive(),
+    sceneId: idSchema.optional(),
+    volume: z.number().min(0).max(1),
+  })
+  .strict();
+
+const captionSchema = z
+  .object({
+    id: idSchema,
+    sceneId: idSchema,
+    startFrame: frameSchema,
+    endFrame: frameSchema.positive(),
+    text: z.string().min(1).max(2_000),
+  })
+  .strict()
+  .refine(({ startFrame, endFrame }) => endFrame > startFrame, {
+    message: "Caption endFrame must be after startFrame.",
+    path: ["endFrame"],
+  });
+
+const layoutOverrideSchema = z
+  .object({
+    compositionId: idSchema,
+    nodeId: idSchema,
+    props: z
+      .object({
+        x: z.number().optional(),
+        y: z.number().optional(),
+        width: z.number().nonnegative().optional(),
+        height: z.number().nonnegative().optional(),
+        maxWidth: z.number().positive().optional(),
+        fontSize: z.number().positive().optional(),
+      })
+      .strict(),
+  })
+  .strict();
+
 const ProjectDataSchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -47,6 +93,9 @@ const ProjectDataSchema = z
     scenes: z.array(SceneSchema).min(1).max(20),
     assets: z.array(assetSchema),
     sourceFacts: z.array(sourceFactSchema),
+    audioTracks: z.array(audioTrackSchema).max(20).optional(),
+    captions: z.array(captionSchema).max(500).optional(),
+    layoutOverrides: z.array(layoutOverrideSchema).max(3_000).optional(),
     seed: z.number().int().nonnegative().optional(),
   })
   .strict();
@@ -65,62 +114,75 @@ const addReferenceIssue = (context: RefinementContext, path: PropertyKey[]) => {
   });
 };
 
+type RegisterId = (id: string, path: PropertyKey[]) => void;
+
+const createIdRegistrar = (context: RefinementContext): RegisterId => {
+  const registeredIds = new Set<string>();
+  return (id, path) => {
+    if (registeredIds.has(id)) {
+      context.addIssue({
+        code: "custom",
+        message: "ID must be globally unique.",
+        path,
+      });
+    }
+    registeredIds.add(id);
+  };
+};
+
+const registerSceneIds = (project: Project, registerId: RegisterId) => {
+  project.scenes.forEach((scene, sceneIndex) => {
+    registerId(scene.id, ["scenes", sceneIndex, "id"]);
+    scene.nodes.forEach((node, nodeIndex) => {
+      registerId(node.id, ["scenes", sceneIndex, "nodes", nodeIndex, "id"]);
+      node.animations.forEach((track, trackIndex) => {
+        if (track.id !== undefined)
+          registerId(track.id, [
+            "scenes",
+            sceneIndex,
+            "nodes",
+            nodeIndex,
+            "animations",
+            trackIndex,
+            "id",
+          ]);
+      });
+      if (node.type === "chart")
+        node.props.series.forEach((series, seriesIndex) => {
+          registerId(series.id, [
+            "scenes",
+            sceneIndex,
+            "nodes",
+            nodeIndex,
+            "props",
+            "series",
+            seriesIndex,
+            "id",
+          ]);
+        });
+    });
+  });
+};
+
 export const ProjectSchema: z.ZodType<Project> = ProjectDataSchema.superRefine(
   (project, context) => {
-    const registeredIds = new Set<string>();
-    const registerId = (id: string, path: PropertyKey[]) => {
-      if (registeredIds.has(id)) {
-        context.addIssue({
-          code: "custom",
-          message: "ID must be globally unique.",
-          path,
-        });
-      }
-      registeredIds.add(id);
-    };
-
+    const registerId = createIdRegistrar(context);
     registerId(project.id, ["id"]);
     project.compositions.forEach((composition, compositionIndex) => {
       registerId(composition.id, ["compositions", compositionIndex, "id"]);
     });
-    project.scenes.forEach((scene, sceneIndex) => {
-      registerId(scene.id, ["scenes", sceneIndex, "id"]);
-      scene.nodes.forEach((node, nodeIndex) => {
-        registerId(node.id, ["scenes", sceneIndex, "nodes", nodeIndex, "id"]);
-        node.animations.forEach((track, trackIndex) => {
-          if (track.id !== undefined) {
-            registerId(track.id, [
-              "scenes",
-              sceneIndex,
-              "nodes",
-              nodeIndex,
-              "animations",
-              trackIndex,
-              "id",
-            ]);
-          }
-        });
-        if (node.type === "chart") {
-          node.props.series.forEach((series, seriesIndex) => {
-            registerId(series.id, [
-              "scenes",
-              sceneIndex,
-              "nodes",
-              nodeIndex,
-              "props",
-              "series",
-              seriesIndex,
-              "id",
-            ]);
-          });
-        }
-      });
-    });
+    registerSceneIds(project, registerId);
     project.assets.forEach((asset, assetIndex) => {
       registerId(asset.id, ["assets", assetIndex, "id"]);
     });
     project.sourceFacts.forEach((fact, factIndex) => {
       registerId(fact.id, ["sourceFacts", factIndex, "id"]);
+    });
+    project.audioTracks?.forEach((track, index) => {
+      registerId(track.id, ["audioTracks", index, "id"]);
+    });
+    project.captions?.forEach((caption, index) => {
+      registerId(caption.id, ["captions", index, "id"]);
     });
 
     validateReferences(project, context);
@@ -133,6 +195,7 @@ const validateReferences = (project: Project, context: RefinementContext) => {
   const sourceFactIds = new Set(project.sourceFacts.map((fact) => fact.id));
 
   validateCompositionReferences(project, context, sceneIds);
+  validateMediaReferences(project, context, sceneIds, assetIds);
   project.scenes.forEach((scene, sceneIndex) => {
     const nodeIds = new Set(scene.nodes.map((node) => node.id));
     scene.nodes.forEach((node, nodeIndex) => {
@@ -146,6 +209,34 @@ const validateReferences = (project: Project, context: RefinementContext) => {
         context,
       });
     });
+  });
+};
+
+const validateMediaReferences = (
+  project: Project,
+  context: RefinementContext,
+  sceneIds: ReadonlySet<string>,
+  assetIds: ReadonlySet<string>,
+) => {
+  project.audioTracks?.forEach((track, index) => {
+    if (track.sceneId !== undefined && !sceneIds.has(track.sceneId))
+      addReferenceIssue(context, ["audioTracks", index, "sceneId"]);
+    if (track.assetId !== undefined && !assetIds.has(track.assetId))
+      addReferenceIssue(context, ["audioTracks", index, "assetId"]);
+  });
+  project.captions?.forEach((caption, index) => {
+    if (!sceneIds.has(caption.sceneId))
+      addReferenceIssue(context, ["captions", index, "sceneId"]);
+  });
+  const compositionIds = new Set(project.compositions.map(({ id }) => id));
+  const nodeIds = new Set(
+    project.scenes.flatMap(({ nodes }) => nodes.map(({ id }) => id)),
+  );
+  project.layoutOverrides?.forEach((override, index) => {
+    if (!compositionIds.has(override.compositionId))
+      addReferenceIssue(context, ["layoutOverrides", index, "compositionId"]);
+    if (!nodeIds.has(override.nodeId))
+      addReferenceIssue(context, ["layoutOverrides", index, "nodeId"]);
   });
 };
 

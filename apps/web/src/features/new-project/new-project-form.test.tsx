@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import type { Project } from "@scenesvg/schema";
 
 import { NewProjectForm } from "./new-project-form.js";
 
@@ -47,11 +48,16 @@ describe("NewProjectForm", () => {
     submit.focus();
     await user.keyboard("{Enter}");
     expect(onCreated).toHaveBeenCalledOnce();
-    expect(onCreated.mock.calls[0]?.[0]).toMatchObject({
+    const created = onCreated.mock.calls[0]?.[0] as Project | undefined;
+    expect(created).toMatchObject({
       fps: 30,
-      compositions: [{ width: 1080, height: 1920 }],
       scenes: [{ purpose: "Hook" }],
     });
+    expect(created?.compositions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ width: 1080, height: 1920 }),
+      ]),
+    );
   });
 
   it("submits every selected creative constraint", () => {
@@ -81,11 +87,16 @@ describe("NewProjectForm", () => {
       target: { value: "cobalt" },
     });
     fireEvent.submit(screen.getByRole("form", { name: "新建项目" }));
-    expect(onCreated.mock.calls[0]?.[0]).toMatchObject({
+    const created = onCreated.mock.calls[0]?.[0] as Project | undefined;
+    expect(created).toMatchObject({
       brand: { colors: { accent: "#2ED3FFFF" } },
-      compositions: [{ width: 1920, height: 1080 }],
       scenes: [{ durationFrames: 1_800 }],
     });
+    expect(created?.compositions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ width: 1920, height: 1080 }),
+      ]),
+    );
   });
 
   it("shows a visible validation summary and keeps focusable field labels", async () => {

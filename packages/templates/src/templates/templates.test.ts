@@ -5,7 +5,12 @@ import {
 } from "@scenesvg/schema";
 import { describe, expect, it } from "vitest";
 
-import { getTemplate, safeRect, templateIds } from "../index.js";
+import {
+  getTemplate,
+  safeRect,
+  templateIds,
+  type TemplateInput,
+} from "../index.js";
 
 const brand: BrandTokens = {
   colors: {
@@ -21,7 +26,25 @@ const brand: BrandTokens = {
   radius: 12,
 };
 
-const slotsByTemplate = {
+const sharedSlots = {
+  title: "Clear visual story",
+  subtitle: "Editable by design",
+  quote: "Structure makes motion trustworthy",
+  author: "SceneSVG",
+  cta: "Start creating",
+  item1: "Structure first",
+  item2: "Keep layers editable",
+  item3: "Export deterministically",
+  label: "Weekly growth",
+  value: 42,
+  labels: "Q1,Q2,Q3",
+  values: [24, 38, 52],
+} as const;
+
+const slotsByTemplate: Record<
+  (typeof templateIds)[number],
+  TemplateInput["slots"]
+> = {
   "hook-title": {
     eyebrow: "NEW",
     title: "Build clear stories",
@@ -34,7 +57,16 @@ const slotsByTemplate = {
     item2: "Make every layer editable",
     item3: "Export deterministically",
   },
-} as const;
+  comparison: sharedSlots,
+  timeline: sharedSlots,
+  process: sharedSlots,
+  quote: sharedSlots,
+  "bar-chart": sharedSlots,
+  "line-chart": sharedSlots,
+  "donut-chart": sharedSlots,
+  "icon-grid": sharedSlots,
+  cta: sharedSlots,
+};
 
 const ratios = [
   { id: "portrait", width: 1080, height: 1920 },

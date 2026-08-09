@@ -89,6 +89,27 @@ const projectTitle = (script: string): string => {
   return firstThought.slice(0, 48) || "未命名项目";
 };
 
+const ratioOrder = (
+  selected: CompositionRatio,
+): readonly CompositionRatio[] => [
+  selected,
+  ...(["9:16", "16:9", "1:1"] as const).filter((ratio) => ratio !== selected),
+];
+
+const overrideProps = (node: Project["scenes"][number]["nodes"][number]) => ({
+  x: node.props.x,
+  y: node.props.y,
+  ...(node.type === "text"
+    ? { maxWidth: node.props.maxWidth, fontSize: node.props.fontSize }
+    : {}),
+  ...(node.type === "rect" ||
+  node.type === "image" ||
+  node.type === "icon" ||
+  node.type === "chart"
+    ? { width: node.props.width, height: node.props.height }
+    : {}),
+});
+
 export const createLocalProject = (input: NewProjectInput): Project => {
   const title = projectTitle(input.script);
   const seed = stableHash(JSON.stringify(input));
@@ -109,6 +130,39 @@ export const createLocalProject = (input: NewProjectInput): Project => {
           : "画面与旁白从同一份结构化故事开始。",
     },
   });
+  const ratios = ratioOrder(input.ratio);
+  const compositions = ratios.map((ratio) => ({
+    id: `${projectId}-composition-${ratio.replace(":", "x")}`,
+    ...dimensionsByRatio[ratio],
+    sceneIds: [sceneId],
+  }));
+  const layoutOverrides = ratios.slice(1).flatMap((ratio, ratioIndex) => {
+    const target = getTemplate("hook-title").create({
+      sceneId: `${sceneId}-layout-${String(ratioIndex + 1)}`,
+      composition: dimensionsByRatio[ratio],
+      brand,
+      slots: {
+        eyebrow: input.useCase,
+        title,
+        subtitle:
+          input.narrationMode === "none"
+            ? "为每一帧建立清晰、可编辑的视觉叙事。"
+            : "画面与旁白从同一份结构化故事开始。",
+      },
+    });
+    return generatedScene.nodes.flatMap((node) => {
+      const targetNode = target.nodes.find(({ name }) => name === node.name);
+      return targetNode === undefined
+        ? []
+        : [
+            {
+              compositionId: compositions[ratioIndex + 1]?.id,
+              nodeId: node.id,
+              props: overrideProps(targetNode),
+            },
+          ];
+    });
+  });
 
   return ProjectSchema.parse({
     schemaVersion: 1,
@@ -117,13 +171,7 @@ export const createLocalProject = (input: NewProjectInput): Project => {
     revision: 0,
     fps: 30,
     brand,
-    compositions: [
-      {
-        id: `${projectId}-composition`,
-        ...composition,
-        sceneIds: [sceneId],
-      },
-    ],
+    compositions,
     scenes: [{ ...generatedScene, durationFrames: input.durationSeconds * 30 }],
     assets: [],
     sourceFacts: [
@@ -133,6 +181,9 @@ export const createLocalProject = (input: NewProjectInput): Project => {
         needsVerification: false,
       },
     ],
+    audioTracks: [],
+    captions: [],
+    layoutOverrides,
     seed,
   });
 };

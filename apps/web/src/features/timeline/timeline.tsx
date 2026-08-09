@@ -6,6 +6,9 @@ import {
 } from "@scenesvg/editor-store";
 import type { Node } from "@scenesvg/schema";
 
+import { AudioTrack } from "../audio/audio-track.js";
+import { CaptionTrack } from "../audio/caption-track.js";
+import { TemplateControls } from "../composition/template-controls.js";
 import { useEditorStore } from "../editor/editor-provider.js";
 import { AnimationBlock } from "./animation-block.js";
 import {
@@ -121,6 +124,16 @@ const TimelineSidebar = (props: TimelineSidebarProps) => (
   </div>
 );
 
+const compositionFrames = (
+  sceneIds: readonly string[],
+  scenes: readonly { readonly id: string; readonly durationFrames: number }[],
+) =>
+  sceneIds.reduce(
+    (sum, id) =>
+      sum + (scenes.find((item) => item.id === id)?.durationFrames ?? 0),
+    0,
+  );
+
 export const Timeline = ({
   compositionId,
   frame,
@@ -141,12 +154,7 @@ export const Timeline = ({
   if (composition === undefined || scene === undefined) return null;
   const selected = scene.nodes.filter(({ id }) => selection.has(id));
   const active = selected.length === 1 ? selected[0] : undefined;
-  const totalFrames = composition.sceneIds.reduce(
-    (sum, id) =>
-      sum +
-      (project.scenes.find((item) => item.id === id)?.durationFrames ?? 0),
-    0,
-  );
+  const totalFrames = compositionFrames(composition.sceneIds, project.scenes);
   return (
     <section className="timeline" aria-label="时间轴">
       <TimelineSidebar
@@ -172,6 +180,15 @@ export const Timeline = ({
               duplicateId={`${active.id}-animation-${String(active.animations.length + 1)}`}
             />
           ))}
+        </div>
+        <div className="media-lane">
+          <TemplateControls
+            sceneId={scene.id}
+            compositionId={composition.id}
+            currentTemplateId={scene.templateId}
+          />
+          <AudioTrack sceneId={scene.id} />
+          <CaptionTrack sceneId={scene.id} />
         </div>
       </div>
     </section>

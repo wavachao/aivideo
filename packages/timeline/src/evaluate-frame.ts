@@ -5,6 +5,7 @@ import type {
   ColorValue,
   Node,
 } from "@scenesvg/schema";
+import { NodeSchema } from "@scenesvg/schema";
 
 import { interpolateTrack } from "./interpolate-track.js";
 import { sceneAtFrame } from "./scene-cursor.js";
@@ -135,6 +136,37 @@ const createEvaluatedNode = (
   return evaluated as EvaluatedNode;
 };
 
+const nodeForComposition = (
+  node: Node,
+  project: EvaluateFrameInput["project"],
+  compositionId: string,
+): Node => {
+  const override = project.layoutOverrides?.find(
+    (item) => item.compositionId === compositionId && item.nodeId === node.id,
+  );
+  if (override === undefined) return node;
+  const x = override.props.x ?? node.props.x;
+  const y = override.props.y ?? node.props.y;
+  const deltaX = x - node.props.x;
+  const deltaY = y - node.props.y;
+  const animations = node.animations.map((track) =>
+    track.property === "position"
+      ? {
+          ...track,
+          keyframes: track.keyframes.map((keyframe) => ({
+            ...keyframe,
+            value: [keyframe.value[0] + deltaX, keyframe.value[1] + deltaY],
+          })),
+        }
+      : track,
+  );
+  return NodeSchema.parse({
+    ...node,
+    props: { ...node.props, ...override.props },
+    animations,
+  });
+};
+
 const composeTransform = (
   parent: WorldTransform,
   local: EvaluatedNodeState,
@@ -226,7 +258,11 @@ export const evaluateFrame = (
   const nodes = cursor.scene.nodes
     .filter((node) => !hidden.has(node.id))
     .map((node) =>
-      createEvaluatedNode(node, cursor.localFrame, input.project.brand),
+      createEvaluatedNode(
+        nodeForComposition(node, input.project, input.compositionId),
+        cursor.localFrame,
+        input.project.brand,
+      ),
     );
   assignWorldTransforms(nodes);
 

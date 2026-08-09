@@ -140,6 +140,47 @@ describe("ProjectSchema", () => {
     });
   });
 
+  it("validates frame-based audio, captions, and composition overrides", () => {
+    const input = {
+      ...minimalProject(),
+      audioTracks: [
+        {
+          id: "audio-1",
+          fileName: "voice.mp3",
+          mediaType: "audio/mpeg",
+          byteLength: 42,
+          startFrame: 0,
+          durationFrames: 60,
+          sceneId: "scene-1",
+          volume: 1,
+        },
+      ],
+      captions: [
+        {
+          id: "caption-1",
+          sceneId: "scene-1",
+          startFrame: 0,
+          endFrame: 30,
+          text: "Synthetic caption",
+        },
+      ],
+      layoutOverrides: [
+        {
+          compositionId: "composition-portrait",
+          nodeId: "rect-1",
+          props: { x: 120, y: 140, width: 360, height: 220 },
+        },
+      ],
+    };
+    expect(ProjectSchema.safeParse(input).success).toBe(true);
+    expect(
+      ProjectSchema.safeParse({
+        ...input,
+        captions: [{ ...input.captions[0], endFrame: 0 }],
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejects references to an asset that is not in the project", () => {
     const input = minimalProject();
     (firstScene(input) as { nodes: unknown[] }).nodes = [
