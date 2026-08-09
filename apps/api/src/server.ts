@@ -2,6 +2,9 @@ import { connect } from "node:net";
 
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
+import { createDatabaseClient } from "./db/client.js";
+import { PostgresProjectRepository } from "./projects/project-repository.js";
+import { ProjectService } from "./projects/project-service.js";
 import type { DependencyCheck } from "./routes/health.js";
 
 const tcpCheck = (value: string, defaultPort: number): DependencyCheck => {
@@ -24,11 +27,14 @@ const tcpCheck = (value: string, defaultPort: number): DependencyCheck => {
 };
 
 const config = loadConfig(process.env);
+const database = createDatabaseClient(config.databaseUrl);
 const app = buildApp({
   health: {
-    database: tcpCheck(config.databaseUrl, 5432),
+    database: () => database.pool.query("select 1").then(() => undefined),
     objectStore: tcpCheck(config.objectStoreEndpoint, 9000),
   },
+  projects: new ProjectService(new PostgresProjectRepository(database)),
+  close: database.close,
 });
 
 await app.listen({ host: config.host, port: config.port });

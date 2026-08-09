@@ -17,6 +17,8 @@
     "test:core": "turbo run test --filter=@scenesvg/schema --filter=@scenesvg/timeline --filter=@scenesvg/svg-renderer --filter=@scenesvg/templates",
     "build": "turbo run build",
     "ci:m01": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:core && pnpm build",
+    "infra:down": "sh infra/test-postgres.sh down",
+    "infra:up": "sh infra/test-postgres.sh up",
     "test:e2e": "turbo run test:e2e",
     "test:security": "vitest run tests/security",
     "test:render": "vitest run tests/render",

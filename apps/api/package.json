@@ -5,15 +5,22 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "db:migrate:test": "psql postgresql://scenesvg@127.0.0.1:55432/scenesvg_test -v ON_ERROR_STOP=1 -f src/db/migrations/0001_projects.sql",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --passWithNoTests --exclude '**/*.integration.test.ts'",
+    "test:integration": "vitest run --passWithNoTests --no-file-parallelism integration",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@scenesvg/schema": "workspace:*",
+    "drizzle-orm": "^0.45.2",
     "fastify": "^5.11.3",
+    "pg": "^8.22.0",
     "zod": "4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^26.2.0"
+    "@scenesvg/test-fixtures": "workspace:*",
+    "@types/node": "^26.2.0",
+    "@types/pg": "^8.21.0"
   }
 }

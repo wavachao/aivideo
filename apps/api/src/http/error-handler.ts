@@ -1,9 +1,12 @@
 import type { FastifyInstance } from "fastify";
+import { ZodError } from "zod";
 
 export type ApiErrorCode =
   | "VALIDATION_FAILED"
   | "ROUTE_NOT_FOUND"
   | "DEPENDENCY_UNAVAILABLE"
+  | "PROJECT_NOT_FOUND"
+  | "PROJECT_REVISION_CONFLICT"
   | "INTERNAL_ERROR";
 
 export class AppError extends Error {
@@ -30,7 +33,10 @@ const hasValidation = (error: unknown): error is { validation: unknown } =>
 
 const normalizedError = (error: unknown) => {
   if (error instanceof AppError) return error;
-  if (hasValidation(error) && error.validation !== undefined)
+  if (
+    error instanceof ZodError ||
+    (hasValidation(error) && error.validation !== undefined)
+  )
     return new AppError(
       400,
       "VALIDATION_FAILED",
