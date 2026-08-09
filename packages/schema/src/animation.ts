@@ -1,10 +1,10 @@
 import { z } from "zod";
 
 import {
+  ColorValueSchema,
   finiteNumberSchema,
   frameSchema,
   idSchema,
-  RgbaHexSchema,
 } from "./primitives.js";
 
 export const NamedEasingSchema = z.enum([
@@ -44,7 +44,7 @@ const vectorKeyframeSchema = z
   })
   .strict();
 const colorKeyframeSchema = z
-  .object({ ...keyframeBase, value: RgbaHexSchema })
+  .object({ ...keyframeBase, value: ColorValueSchema })
   .strict();
 
 const trackBase = {
@@ -94,3 +94,4 @@ export const AnimationTrackSchema = z.discriminatedUnion("property", [
 
 export type AnimationTrack = z.infer<typeof AnimationTrackSchema>;
 export type AnimatableValue = AnimationTrack["keyframes"][number]["value"];
+export type Easing = z.infer<typeof EasingSchema>;

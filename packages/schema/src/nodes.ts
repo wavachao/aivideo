@@ -2,10 +2,10 @@ import { z } from "zod";
 
 import { AnimationTrackSchema } from "./animation.js";
 import {
+  ColorValueSchema,
   finiteNumberSchema,
   frameSchema,
   idSchema,
-  RgbaHexSchema,
   ScenePurposeSchema,
 } from "./primitives.js";
 
@@ -17,8 +17,8 @@ const transformFields = {
 };
 
 const paintFields = {
-  fill: RgbaHexSchema,
-  stroke: RgbaHexSchema,
+  fill: ColorValueSchema,
+  stroke: ColorValueSchema,
   strokeWidth: z.number().nonnegative(),
 };
 
@@ -39,7 +39,7 @@ const textNodeSchema = z
       .object({
         ...transformFields,
         text: z.string().max(8_000),
-        color: RgbaHexSchema,
+        color: ColorValueSchema,
         fontFamily: z.string().min(1).max(256),
         fontSize: z.number().positive(),
         fontWeight: z.number().int().min(100).max(900),
@@ -92,7 +92,7 @@ const lineNodeSchema = z
         ...transformFields,
         x2: finiteNumberSchema,
         y2: finiteNumberSchema,
-        stroke: RgbaHexSchema,
+        stroke: ColorValueSchema,
         strokeWidth: z.number().nonnegative(),
         strokeDashoffset: finiteNumberSchema.optional(),
       })
@@ -125,7 +125,7 @@ const iconNodeSchema = z
         ...transformFields,
         width: z.number().nonnegative(),
         height: z.number().nonnegative(),
-        fill: RgbaHexSchema,
+        fill: ColorValueSchema,
         assetId: idSchema.optional(),
         pathData: z.string().min(1).max(200_000).optional(),
       })
@@ -188,7 +188,7 @@ const chartNodeSchema = z
                 id: idSchema,
                 label: z.string().max(256),
                 values: z.array(finiteNumberSchema).min(1),
-                color: RgbaHexSchema,
+                color: ColorValueSchema,
               })
               .strict(),
           )

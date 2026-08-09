@@ -11,6 +11,18 @@ export const positiveDimensionSchema = z.number().int().positive().max(16_384);
 
 export const RgbaHexSchema = z.string().regex(/^#[0-9A-Fa-f]{8}$/);
 
+export const BrandColorTokenSchema = z.enum([
+  "brand.colors.background",
+  "brand.colors.surface",
+  "brand.colors.textPrimary",
+  "brand.colors.textSecondary",
+  "brand.colors.accent",
+  "brand.colors.positive",
+  "brand.colors.warning",
+]);
+
+export const ColorValueSchema = z.union([RgbaHexSchema, BrandColorTokenSchema]);
+
 export const ScenePurposeSchema = z.enum([
   "Hook",
   "Context",
@@ -48,3 +60,5 @@ export const BrandTokensSchema = z
   .strict();
 
 export type BrandTokens = z.infer<typeof BrandTokensSchema>;
+export type BrandColorToken = z.infer<typeof BrandColorTokenSchema>;
+export type ColorValue = z.infer<typeof ColorValueSchema>;

@@ -55,9 +55,21 @@ importers:
 
   packages/templates: {}
 
-  packages/test-fixtures: {}
+  packages/test-fixtures:
+    dependencies:
+      '@scenesvg/schema':
+        specifier: workspace:*
+        version: link:../schema
 
-  packages/timeline: {}
+  packages/timeline:
+    dependencies:
+      '@scenesvg/schema':
+        specifier: workspace:*
+        version: link:../schema
+    devDependencies:
+      '@scenesvg/test-fixtures':
+        specifier: workspace:*
+        version: link:../test-fixtures
 
 packages:
 

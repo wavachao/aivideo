@@ -132,6 +132,14 @@ describe("ProjectSchema", () => {
     },
   );
 
+  it("accepts declared brand color token references", () => {
+    const input = minimalProject();
+    firstNode(input).props.fill = "brand.colors.accent";
+    expect(parseProject(input).scenes[0]?.nodes[0]?.props).toMatchObject({
+      fill: "brand.colors.accent",
+    });
+  });
+
   it("rejects references to an asset that is not in the project", () => {
     const input = minimalProject();
     (firstScene(input) as { nodes: unknown[] }).nodes = [
