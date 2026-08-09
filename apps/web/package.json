@@ -3,10 +3,30 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@scenesvg/schema": "workspace:*",
+    "@scenesvg/templates": "workspace:*",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-router-dom": "7.18.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@testing-library/jest-dom": "7.0.0",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "jsdom": "30.0.1",
+    "vite": "8.2.1"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "vite build",
+    "dev": "vite",
     "lint": "eslint src",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "typecheck": "tsc -p tsconfig.json"
   }
 }

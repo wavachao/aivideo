@@ -1,0 +1,101 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { NewProjectForm } from "./new-project-form.js";
+
+const fillScript = (script: string) => {
+  fireEvent.change(screen.getByLabelText("脚本内容"), {
+    target: { value: script },
+  });
+};
+
+describe("NewProjectForm", () => {
+  it("defaults to 9:16 and 30 seconds", () => {
+    render(<NewProjectForm onCreated={vi.fn()} />);
+    expect(screen.getByLabelText("画面比例")).toHaveValue("9:16");
+    expect(screen.getByLabelText("目标时长")).toHaveValue("30");
+  });
+
+  it.each([
+    [49, false],
+    [50, true],
+    [8_000, true],
+    [8_001, false],
+  ])("validates a %s-character script", async (length, valid) => {
+    const onCreated = vi.fn();
+    render(<NewProjectForm onCreated={onCreated} />);
+    fillScript("清".repeat(length));
+    fireEvent.submit(screen.getByRole("form", { name: "新建项目" }));
+    if (valid) {
+      expect(onCreated).toHaveBeenCalledOnce();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    } else {
+      expect(onCreated).not.toHaveBeenCalled();
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "脚本需为 50–8,000 个字符",
+      );
+    }
+  });
+
+  it("submits from the keyboard and creates a valid draft", async () => {
+    const user = userEvent.setup();
+    const onCreated = vi.fn();
+    render(<NewProjectForm onCreated={onCreated} />);
+    fillScript("让复杂内容变成清晰、可编辑并且稳定导出的品牌视频。".repeat(3));
+    const submit = screen.getByRole("button", { name: "创建项目" });
+    submit.focus();
+    await user.keyboard("{Enter}");
+    expect(onCreated).toHaveBeenCalledOnce();
+    expect(onCreated.mock.calls[0]?.[0]).toMatchObject({
+      fps: 30,
+      compositions: [{ width: 1080, height: 1920 }],
+      scenes: [{ purpose: "Hook" }],
+    });
+  });
+
+  it("submits every selected creative constraint", () => {
+    const onCreated = vi.fn();
+    render(<NewProjectForm onCreated={onCreated} />);
+    fillScript(
+      "这是一段用于验证所有创作约束都会进入项目生成流程的完整脚本内容。".repeat(
+        2,
+      ),
+    );
+    fireEvent.change(screen.getByLabelText("使用场景"), {
+      target: { value: "数据报告" },
+    });
+    fireEvent.change(screen.getByLabelText("画面比例"), {
+      target: { value: "16:9" },
+    });
+    fireEvent.change(screen.getByLabelText("目标时长"), {
+      target: { value: "60" },
+    });
+    fireEvent.change(screen.getByLabelText("旁白方式"), {
+      target: { value: "none" },
+    });
+    fireEvent.change(screen.getByLabelText("视觉风格"), {
+      target: { value: "bold" },
+    });
+    fireEvent.change(screen.getByLabelText("品牌预设"), {
+      target: { value: "cobalt" },
+    });
+    fireEvent.submit(screen.getByRole("form", { name: "新建项目" }));
+    expect(onCreated.mock.calls[0]?.[0]).toMatchObject({
+      brand: { colors: { accent: "#2ED3FFFF" } },
+      compositions: [{ width: 1920, height: 1080 }],
+      scenes: [{ durationFrames: 1_800 }],
+    });
+  });
+
+  it("shows a visible validation summary and keeps focusable field labels", async () => {
+    const user = userEvent.setup();
+    render(<NewProjectForm onCreated={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: "创建项目" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("请修正以下内容");
+    expect(screen.getByLabelText("脚本内容")).toHaveAccessibleDescription(
+      "脚本需为 50–8,000 个字符。",
+    );
+  });
+});
