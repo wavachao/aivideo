@@ -52,6 +52,27 @@ export class ProjectService {
     readonly baseRevision: number;
     readonly project: unknown;
   }): Promise<ProjectResponse> {
+    return this.saveWithSource(input, "user");
+  }
+
+  async saveGenerated(input: {
+    readonly workspaceId: string;
+    readonly projectId: string;
+    readonly baseRevision: number;
+    readonly project: unknown;
+  }): Promise<ProjectResponse> {
+    return this.saveWithSource(input, "ai");
+  }
+
+  private async saveWithSource(
+    input: {
+      readonly workspaceId: string;
+      readonly projectId: string;
+      readonly baseRevision: number;
+      readonly project: unknown;
+    },
+    source: "user" | "ai",
+  ): Promise<ProjectResponse> {
     try {
       const project = ProjectSchema.parse(input.project);
       if (project.id !== input.projectId)
@@ -65,7 +86,7 @@ export class ProjectService {
         projectId: input.projectId,
         baseRevision: input.baseRevision,
         project,
-        source: "user",
+        source,
       });
       return { project: record.project, revision: record.revision };
     } catch (error) {

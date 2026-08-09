@@ -62,6 +62,35 @@ describe("App routes", () => {
     expect(localStorage.length).toBe(1);
   });
 
+  it("creates six reviewable scenes and enters the editor after generation", async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={["/projects/new"]}>
+        <App />
+        <LocationProbe />
+      </MemoryRouter>,
+    );
+    fireEvent.change(screen.getByLabelText("脚本内容"), {
+      target: {
+        value: "结构化分镜先确认叙事，再逐场景生成可编辑画面。".repeat(4),
+      },
+    });
+
+    await user.click(screen.getByRole("button", { name: "生成分镜" }));
+
+    expect(screen.getByLabelText("current path")).toHaveTextContent(
+      /\/storyboard$/u,
+    );
+    expect(screen.getAllByRole("article")).toHaveLength(6);
+    expect(localStorage.length).toBe(2);
+    await user.click(screen.getByRole("button", { name: "确认并生成场景" }));
+    expect(await screen.findAllByText("已就绪")).toHaveLength(6);
+    await user.click(screen.getByRole("button", { name: "进入编辑器" }));
+    expect(screen.getByLabelText("current path")).toHaveTextContent(
+      /\/editor$/u,
+    );
+  });
+
   it.each(["not-json", JSON.stringify({ schemaVersion: 1 })])(
     "recovers from an unavailable stored project",
     (stored) => {
@@ -76,6 +105,17 @@ describe("App routes", () => {
       ).toBeVisible();
     },
   );
+
+  it("recovers from an unavailable stored storyboard", () => {
+    render(
+      <MemoryRouter initialEntries={["/projects/missing/storyboard"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByRole("heading", { name: "找不到这份本地分镜" }),
+    ).toBeVisible();
+  });
 
   it("renders the home call to action", () => {
     render(

@@ -8,6 +8,7 @@ import "./styles/global.css";
 import "./styles/editor.css";
 import "./styles/inspector.css";
 import "./styles/timeline.css";
+import "./styles/storyboard.css";
 
 const root = document.querySelector<HTMLElement>("#root");
 

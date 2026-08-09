@@ -1,9 +1,17 @@
 import {
+  SceneGenerationService,
   StoryPlanService,
   type AiProvider,
   type StoryPlanRequest,
 } from "@scenesvg/ai-core";
-import type { StoryPlan } from "@scenesvg/schema";
+import {
+  StoryPlanSchema,
+  type Project,
+  type StoryPlan,
+} from "@scenesvg/schema";
+
+import { AppError } from "../http/error-handler.js";
+import type { ProjectResponse } from "../projects/project-service.js";
 
 export interface ScopedStoryPlanRequest extends StoryPlanRequest {
   readonly workspaceId: string;
@@ -15,24 +23,116 @@ export interface StoryPlanGenerator {
 
 export interface AiDependencies {
   readonly storyPlans: StoryPlanGenerator;
+  readonly scenes: SceneGenerationCoordinator;
 }
 
-export type ProjectAuthorizer = (
-  workspaceId: string,
-  projectId: string,
-) => Promise<void>;
+export interface SceneGenerationRequest {
+  readonly workspaceId: string;
+  readonly projectId: string;
+  readonly baseRevision: number;
+  readonly storyPlan: StoryPlan;
+}
+
+export interface SceneGenerationResponse {
+  readonly revision: number;
+  readonly scenes: readonly SceneGenerationItem[];
+}
+
+export type SceneGenerationItem =
+  | {
+      readonly sceneId: string;
+      readonly status: "ready";
+      readonly revision: number;
+      readonly warning?: "SAFE_TEMPLATE_FALLBACK";
+    }
+  | {
+      readonly sceneId: string;
+      readonly status: "failed";
+      readonly reason: string;
+    };
+
+export interface SceneGenerationCoordinator {
+  generate(input: SceneGenerationRequest): Promise<SceneGenerationResponse>;
+}
+
+export interface AiProjectService {
+  get(workspaceId: string, projectId: string): Promise<ProjectResponse>;
+  saveGenerated(input: {
+    readonly workspaceId: string;
+    readonly projectId: string;
+    readonly baseRevision: number;
+    readonly project: Project;
+  }): Promise<ProjectResponse>;
+}
+
+const generatedItem = (
+  sceneId: string,
+  revision: number,
+  warning?: "SAFE_TEMPLATE_FALLBACK",
+): SceneGenerationItem => ({
+  sceneId,
+  status: "ready",
+  revision,
+  ...(warning === undefined ? {} : { warning }),
+});
+
+const sceneCoordinator = (
+  provider: AiProvider,
+  projects: AiProjectService,
+): SceneGenerationCoordinator => ({
+  generate: async (input) => {
+    const current = await projects.get(input.workspaceId, input.projectId);
+    if (current.revision !== input.baseRevision)
+      throw new AppError(
+        409,
+        "PROJECT_REVISION_CONFLICT",
+        "The project changed since this generation was confirmed.",
+      );
+    const storyPlan = StoryPlanSchema.parse(input.storyPlan);
+    const service = new SceneGenerationService(provider);
+    let project = current.project;
+    let revision = current.revision;
+    const scenes: SceneGenerationItem[] = [];
+    for (const storyScene of storyPlan.scenes) {
+      const result = await service.generate({
+        project,
+        storyPlan,
+        sceneId: storyScene.id,
+      });
+      if (result.status === "failed") {
+        scenes.push({
+          sceneId: result.sceneId,
+          status: "failed",
+          reason: result.reason,
+        });
+        continue;
+      }
+      const saved = await projects.saveGenerated({
+        workspaceId: input.workspaceId,
+        projectId: input.projectId,
+        baseRevision: revision,
+        project: result.project,
+      });
+      project = saved.project;
+      revision = saved.revision;
+      scenes.push(generatedItem(result.sceneId, revision, result.warning));
+    }
+    return { revision, scenes };
+  },
+});
 
 export const createAiDependencies = (
   provider: AiProvider,
-  authorize: ProjectAuthorizer,
+  projects: AiProjectService,
 ): AiDependencies => {
   const service = new StoryPlanService(provider);
   return {
     storyPlans: {
       generate: async ({ workspaceId, ...request }) => {
-        await authorize(workspaceId, request.projectId);
+        await projects.get(workspaceId, request.projectId);
         return service.generate(request);
       },
     },
+    scenes: sceneCoordinator(provider, projects),
   };
 };

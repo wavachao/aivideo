@@ -2,9 +2,12 @@ import type { Project } from "@scenesvg/schema";
 import { Link, useNavigate } from "react-router-dom";
 
 import { NewProjectForm } from "../features/new-project/new-project-form.js";
+import { createLocalStoryPlan } from "../features/storyboard/create-local-story-plan.js";
 
 export const projectStorageKey = (projectId: string) =>
   `scenesvg:project:${projectId}`;
+export const storyPlanStorageKey = (projectId: string) =>
+  `scenesvg:story-plan:${projectId}`;
 
 export const NewProjectRoute = () => {
   const navigate = useNavigate();
@@ -14,6 +17,17 @@ export const NewProjectRoute = () => {
       JSON.stringify(project),
     );
     void navigate(`/projects/${project.id}/editor`);
+  };
+  const storyboardCreated = (project: Project) => {
+    localStorage.setItem(
+      projectStorageKey(project.id),
+      JSON.stringify(project),
+    );
+    localStorage.setItem(
+      storyPlanStorageKey(project.id),
+      JSON.stringify(createLocalStoryPlan(project)),
+    );
+    void navigate(`/projects/${project.id}/storyboard`);
   };
 
   return (
@@ -30,7 +44,10 @@ export const NewProjectRoute = () => {
         <h1>从故事开始，而不是空白画布。</h1>
         <p>给出内容与约束，先建立一份可编辑、可复现的场景结构。</p>
       </section>
-      <NewProjectForm onCreated={created} />
+      <NewProjectForm
+        onCreated={created}
+        onStoryboardCreated={storyboardCreated}
+      />
     </main>
   );
 };

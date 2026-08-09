@@ -50,12 +50,7 @@ const app = buildApp({
     objectStore: tcpCheck(config.objectStoreEndpoint, 9000),
   },
   projects,
-  ai: createAiDependencies(
-    new FakeAiProvider(),
-    async (workspaceId, projectId) => {
-      await projects.get(workspaceId, projectId);
-    },
-  ),
+  ai: createAiDependencies(new FakeAiProvider(), projects),
   assets: new AssetService(
     new S3AssetStore(objectClient, config.objectStoreBucket),
   ),

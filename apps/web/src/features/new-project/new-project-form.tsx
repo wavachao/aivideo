@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from "react";
+import { useRef, useState, type SyntheticEvent } from "react";
 import type { Project } from "@scenesvg/schema";
 
 import {
@@ -11,6 +11,7 @@ import {
 
 interface NewProjectFormProps {
   readonly onCreated: (project: Project) => void;
+  readonly onStoryboardCreated?: (project: Project) => void;
 }
 
 interface ProjectOptions {
@@ -168,17 +169,24 @@ const ScriptField = ({ script, invalid, onChange }: ScriptFieldProps) => (
   </div>
 );
 
-export const NewProjectForm = ({ onCreated }: NewProjectFormProps) => {
+export const NewProjectForm = ({
+  onCreated,
+  onStoryboardCreated,
+}: NewProjectFormProps) => {
   const [script, setScript] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [options, setOptions] = useState(initialOptions);
+  const intent = useRef<"editor" | "storyboard">("editor");
   const scriptInvalid =
     submitted && (script.length < 50 || script.length > 8_000);
   const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitted(true);
     if (script.length < 50 || script.length > 8_000) return;
-    onCreated(createLocalProject({ script, ...options }));
+    const project = createLocalProject({ script, ...options });
+    if (intent.current === "storyboard" && onStoryboardCreated !== undefined)
+      onStoryboardCreated(project);
+    else onCreated(project);
   };
 
   return (
@@ -205,9 +213,26 @@ export const NewProjectForm = ({ onCreated }: NewProjectFormProps) => {
       </div>
       <div className="form-footer">
         <p>创建后可逐场景调整文字、布局和动画。</p>
-        <button className="button button-primary" type="submit">
-          创建项目<span aria-hidden="true">→</span>
-        </button>
+        <div className="form-actions">
+          <button
+            className="button button-ghost"
+            type="submit"
+            onClick={() => {
+              intent.current = "editor";
+            }}
+          >
+            创建项目
+          </button>
+          <button
+            className="button button-primary"
+            type="submit"
+            onClick={() => {
+              intent.current = "storyboard";
+            }}
+          >
+            生成分镜<span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
     </form>
   );

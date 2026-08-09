@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { EditorRoute } from "./routes/editor.js";
 import { HomeRoute } from "./routes/home.js";
 import { NewProjectRoute } from "./routes/new-project.js";
+import { StoryboardRoute } from "./routes/storyboard.js";
 
 const NotFoundRoute = () => (
   <main className="centered-page">
@@ -18,6 +19,10 @@ export const App = () => (
   <Routes>
     <Route path="/" element={<HomeRoute />} />
     <Route path="/projects/new" element={<NewProjectRoute />} />
+    <Route
+      path="/projects/:projectId/storyboard"
+      element={<StoryboardRoute />}
+    />
     <Route path="/projects/:projectId/editor" element={<EditorRoute />} />
     <Route path="*" element={<NotFoundRoute />} />
   </Routes>

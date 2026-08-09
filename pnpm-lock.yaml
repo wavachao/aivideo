@@ -108,6 +108,9 @@ importers:
       '@playwright/test':
         specifier: 1.62.1
         version: 1.62.1
+      '@scenesvg/test-fixtures':
+        specifier: workspace:*
+        version: link:../../packages/test-fixtures
       '@testing-library/jest-dom':
         specifier: 7.0.0
         version: 7.0.0(@testing-library/dom@10.4.1)

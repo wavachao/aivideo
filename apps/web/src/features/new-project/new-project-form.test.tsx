@@ -99,6 +99,24 @@ describe("NewProjectForm", () => {
     );
   });
 
+  it("can continue to storyboard review without opening the editor", async () => {
+    const user = userEvent.setup();
+    const onCreated = vi.fn();
+    const onStoryboardCreated = vi.fn();
+    render(
+      <NewProjectForm
+        onCreated={onCreated}
+        onStoryboardCreated={onStoryboardCreated}
+      />,
+    );
+    fillScript("先确认六幕叙事结构，再逐幕生成并保留失败重试能力。".repeat(3));
+
+    await user.click(screen.getByRole("button", { name: "生成分镜" }));
+
+    expect(onStoryboardCreated).toHaveBeenCalledOnce();
+    expect(onCreated).not.toHaveBeenCalled();
+  });
+
   it("shows a visible validation summary and keeps focusable field labels", async () => {
     const user = userEvent.setup();
     render(<NewProjectForm onCreated={vi.fn()} />);
