@@ -1,12 +1,18 @@
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { ReorderScenesCommand, type EditorStore } from "@scenesvg/editor-store";
-import type { Project } from "@scenesvg/schema";
+import { ProjectSchema, type Project } from "@scenesvg/schema";
 
 import { CanvasStage } from "../canvas/canvas-stage.js";
 import { CompositionSwitcher } from "../composition/composition-switcher.js";
 import { Inspector } from "../inspector/inspector.js";
 import { usePlayback } from "../player/use-playback.js";
 import { SceneList } from "../scenes/scene-list.js";
+import { ConflictDialog } from "../save/conflict-dialog.js";
+import {
+  AutosaveConflictError,
+  type AutosaveStatus,
+  useAutosave,
+} from "../save/use-autosave.js";
 import { Timeline } from "../timeline/timeline.js";
 import { useEditorStore } from "./editor-provider.js";
 
@@ -23,7 +29,17 @@ interface EditorHeaderProps {
   readonly redo: EditorStore["redo"];
   readonly activeCompositionId: string;
   readonly onSelectComposition: (id: string) => void;
+  readonly saveStatus: AutosaveStatus;
 }
+
+const saveStatusLabel: Readonly<Record<AutosaveStatus, string>> = {
+  idle: "无待保存修改",
+  pending: "等待自动保存",
+  saving: "正在自动保存",
+  saved: "已自动保存",
+  conflict: "保存冲突",
+  failed: "自动保存失败",
+};
 
 const EditorHeader = ({
   project,
@@ -34,6 +50,7 @@ const EditorHeader = ({
   redo,
   activeCompositionId,
   onSelectComposition,
+  saveStatus,
 }: EditorHeaderProps) => (
   <header className="editor-header">
     <span className="brand-mark compact">
@@ -41,7 +58,9 @@ const EditorHeader = ({
     </span>
     <div>
       <h1>{project.title}</h1>
-      <p>已保存在此设备 · {dimensions}</p>
+      <p>
+        {saveStatusLabel[saveStatus]} · {dimensions}
+      </p>
     </div>
     <div className="history-actions">
       <CompositionSwitcher
@@ -98,10 +117,54 @@ const compositionFrames = (project: Project, sceneIds: readonly string[]) =>
     0,
   );
 
-const useProjectPersistence = (project: Project, storageKey: string) => {
-  useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(project));
-  }, [project, storageKey]);
+const storedProject = (storageKey: string): Project | undefined => {
+  const stored = localStorage.getItem(storageKey);
+  if (stored === null) return undefined;
+  try {
+    const result = ProjectSchema.safeParse(JSON.parse(stored) as unknown);
+    return result.success ? result.data : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+const useLocalAutosave = (
+  project: Project,
+  commandRevision: number,
+  storageKey: string,
+) => {
+  const save = useCallback(
+    (draft: Project, baseRevision: number) => {
+      const remote = storedProject(storageKey);
+      if (remote !== undefined && remote.revision !== baseRevision)
+        return Promise.reject(new AutosaveConflictError(remote));
+      const saved = ProjectSchema.parse({
+        ...draft,
+        revision: baseRevision + 1,
+      });
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+      return Promise.resolve({ revision: saved.revision });
+    },
+    [storageKey],
+  );
+  const reloadRemote = useCallback(() => {
+    window.location.reload();
+  }, []);
+  const saveCopy = useCallback(
+    (draft: Project) => {
+      const copyId = `${draft.id.slice(0, 96)}-copy-${String(commandRevision)}`;
+      const copy = ProjectSchema.parse({ ...draft, id: copyId, revision: 0 });
+      localStorage.setItem(`scenesvg:project:${copyId}`, JSON.stringify(copy));
+    },
+    [commandRevision],
+  );
+  return useAutosave({
+    project,
+    commandRevision,
+    save,
+    reloadRemote,
+    saveCopy,
+  });
 };
 
 const useProjectPlayback = (fps: number, totalFrames: number) =>
@@ -154,6 +217,21 @@ const EditorBody = (props: EditorBodyProps) => (
   </>
 );
 
+interface ConflictStateProps {
+  readonly status: AutosaveStatus;
+  readonly reloadRemote: () => void;
+  readonly saveCopy: () => void;
+}
+
+const ConflictState = ({
+  status,
+  reloadRemote,
+  saveCopy,
+}: ConflictStateProps) =>
+  status === "conflict" ? (
+    <ConflictDialog onReload={reloadRemote} onSaveCopy={saveCopy} />
+  ) : null;
+
 export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
   const project = useEditorStore((state) => state.project);
   const execute = useEditorStore((state) => state.execute);
@@ -161,6 +239,7 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
   const redo = useEditorStore((state) => state.redo);
   const canUndo = useEditorStore((state) => state.canUndo);
   const canRedo = useEditorStore((state) => state.canRedo);
+  const commandRevision = useEditorStore((state) => state.revision);
   const setSelection = useEditorStore((state) => state.setSelection);
   const [activeCompositionId, setActiveCompositionId] = useState(
     project.compositions[0]?.id ?? "",
@@ -171,7 +250,7 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
   const [selectedSceneId, setSelectedSceneId] = useState(
     composition?.sceneIds[0] ?? "",
   );
-  useProjectPersistence(project, storageKey);
+  const autosave = useLocalAutosave(project, commandRevision, storageKey);
   const totalFrames =
     composition === undefined
       ? 1
@@ -188,6 +267,7 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
         undo={undo}
         redo={redo}
         activeCompositionId={composition.id}
+        saveStatus={autosave.status}
         onSelectComposition={(id) => {
           setActiveCompositionId(id);
           const next = project.compositions.find((item) => item.id === id);
@@ -208,6 +288,11 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
         isPlaying={playback.isPlaying}
         play={playback.play}
         pause={playback.pause}
+      />
+      <ConflictState
+        status={autosave.status}
+        reloadRemote={autosave.reloadRemote}
+        saveCopy={autosave.saveCopy}
       />
     </div>
   );

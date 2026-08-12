@@ -13,6 +13,7 @@ import {
   type HealthDependencies,
 } from "./routes/health.js";
 import { registerAssetRoutes } from "./routes/assets.js";
+import { registerAiPatchRoutes } from "./routes/ai-patches.js";
 import { registerProjectRoutes } from "./routes/projects.js";
 import { registerSceneRoutes } from "./routes/scenes.js";
 import { registerStoryPlanRoutes } from "./routes/story-plan.js";
@@ -47,6 +48,8 @@ export const buildApp = (dependencies: AppDependencies): FastifyInstance => {
     registerStoryPlanRoutes(app, dependencies.ai.storyPlans);
   if (dependencies.ai !== undefined)
     registerSceneRoutes(app, dependencies.ai.scenes);
+  if (dependencies.ai !== undefined)
+    registerAiPatchRoutes(app, dependencies.ai.patches);
   if (dependencies.close !== undefined)
     app.addHook("onClose", dependencies.close);
   return app;

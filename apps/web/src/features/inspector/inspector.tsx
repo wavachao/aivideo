@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useEditorStore } from "../editor/editor-provider.js";
+import { AiEditPanel } from "../ai-edit/ai-edit-panel.js";
 import { ContentPanel } from "./content-panel.js";
 import { LayerActions } from "./layer-actions.js";
 import { StylePanel } from "./style-panel.js";
@@ -56,6 +57,7 @@ export const Inspector = () => {
         execute={execute}
         setSelection={setSelection}
       />
+      <AiEditPanel />
     </aside>
   );
 };

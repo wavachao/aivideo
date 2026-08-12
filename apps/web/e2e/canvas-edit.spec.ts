@@ -22,8 +22,13 @@ test("drag is one reversible command and survives refresh", async ({
   await expect(snapshot).toHaveText(before ?? "");
   await page.getByRole("button", { name: "重做" }).click();
   await expect(snapshot).toHaveText(after ?? "");
+  await expect(page.getByText(/已自动保存/u)).toBeVisible();
   await page.reload();
-  await expect(page.getByTestId("project-json")).toHaveText(after ?? "");
+  const reloaded = JSON.parse(after ?? "{}") as Record<string, unknown>;
+  reloaded.revision = 1;
+  await expect(page.getByTestId("project-json")).toHaveText(
+    JSON.stringify(reloaded),
+  );
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({
