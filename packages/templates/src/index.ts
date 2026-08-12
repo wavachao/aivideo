@@ -1,4 +1,5 @@
 export * from "./layout.js";
+export * from "./project-factory.js";
 export * from "./registry.js";
 export * from "./types.js";
 

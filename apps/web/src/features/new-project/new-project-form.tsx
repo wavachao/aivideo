@@ -81,6 +81,9 @@ const FormatFields = ({ options, onChange }: OptionsProps) => (
         <option value={30}>30 秒</option>
         <option value={60}>60 秒</option>
         <option value={90}>90 秒</option>
+        <option value={120}>2 分钟</option>
+        <option value={180}>3 分钟</option>
+        <option value={300}>5 分钟</option>
       </select>
     </label>
   </>

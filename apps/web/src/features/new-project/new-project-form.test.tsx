@@ -99,6 +99,19 @@ describe("NewProjectForm", () => {
     );
   });
 
+  it("supports a controlled five-minute project duration", () => {
+    const onCreated = vi.fn();
+    render(<NewProjectForm onCreated={onCreated} />);
+    fillScript("用清晰的章节和逐场景旁白讲完一个较长的品牌故事。".repeat(4));
+    fireEvent.change(screen.getByLabelText("目标时长"), {
+      target: { value: "300" },
+    });
+    fireEvent.submit(screen.getByRole("form", { name: "新建项目" }));
+
+    const created = onCreated.mock.calls[0]?.[0] as Project | undefined;
+    expect(created?.scenes[0]?.durationFrames).toBe(9_000);
+  });
+
   it("can continue to storyboard review without opening the editor", async () => {
     const user = userEvent.setup();
     const onCreated = vi.fn();
