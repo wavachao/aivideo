@@ -33,13 +33,18 @@ const CompletionSchema = z.looseObject({
 const endpoint = (baseUrl: string) =>
   `${baseUrl.replace(/\/+$/u, "")}/chat/completions`;
 
+const storyShape =
+  "Required shape: {id,audience,goal,language,fps,targetDurationFrames,sourceFacts:[{id,text,needsVerification}],scenes:[{id,purpose,screenText,narration,visualStructure,durationFrames,sourceFactIds,locked}]}. Use 2-20 scenes, globally unique IDs, valid purpose values, and make scene durationFrames sum exactly to targetDurationFrames.";
+const slotContracts =
+  "Slot contracts: hook-title: title; optional eyebrow, subtitle. kpi: label, value; optional context. three-point-list: title, item1, item2, item3. comparison, timeline, process: title; optional subtitle, item1, item2, item3. quote: title; optional quote, author. bar-chart, line-chart, donut-chart: title; optional label, labels as comma-separated text, values as a numeric array. icon-grid: title; optional subtitle. cta: title; optional cta, subtitle.";
+
 const systemPrompt = (operation: "story" | "scene" | "patch") => {
   const safety =
     "Return one JSON object only. Never return or author SVG, XML, HTML, CSS, JavaScript, URLs, or markdown fences.";
   if (operation === "story")
-    return `${safety}\nYou are a senior motion-design director. Build a coherent, high-retention storyboard grounded only in supplied facts. Use purposeful pacing, concise on-screen copy, and narration that sounds natural aloud. Every scene must reference source fact IDs. Output must satisfy this contract: ${JSON.stringify(STORY_PLAN_PROMPT_CONTRACT)}. Example JSON keys: id, audience, goal, language, fps, targetDurationFrames, sourceFacts, scenes.`;
+    return `${safety}\nYou are a senior motion-design director. Build a coherent, high-retention storyboard grounded only in supplied facts. Use purposeful pacing, concise on-screen copy, and narration that sounds natural aloud. Every scene must reference source fact IDs. Output must satisfy this contract: ${JSON.stringify(STORY_PLAN_PROMPT_CONTRACT)}. ${storyShape}`;
   if (operation === "scene")
-    return `${safety}\nChoose the strongest semantic template for the requested scene and populate only its editable slots. Available template IDs: ${templateIds.join(", ")}. Output example: {"templateId":"hook-title","slots":{"eyebrow":"CONTEXT","title":"A concise title","subtitle":"One supporting sentence"}}.`;
+    return `${safety}\nChoose the strongest semantic template for the requested scene and populate only its editable slots. Available template IDs: ${templateIds.join(", ")}. ${slotContracts} Output example: {"templateId":"hook-title","slots":{"eyebrow":"CONTEXT","title":"A concise title","subtitle":"One supporting sentence"}}.`;
   return `${safety}\nCreate a minimal revision-safe JSON patch for only the allowed target IDs. Output must use the supplied baseRevision and targetIds and must not modify project roots or locked nodes.`;
 };
 

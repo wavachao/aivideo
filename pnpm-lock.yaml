@@ -84,6 +84,21 @@ importers:
 
   apps/render-worker:
     dependencies:
+      '@scenesvg/ai-core':
+        specifier: workspace:*
+        version: link:../../packages/ai-core
+      '@scenesvg/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
+      '@scenesvg/svg-renderer':
+        specifier: workspace:*
+        version: link:../../packages/svg-renderer
+      '@scenesvg/templates':
+        specifier: workspace:*
+        version: link:../../packages/templates
+      '@scenesvg/timeline':
+        specifier: workspace:*
+        version: link:../../packages/timeline
       pg-boss:
         specifier: 12.27.0
         version: 12.27.0

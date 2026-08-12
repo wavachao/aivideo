@@ -26,7 +26,8 @@
     "visual:approve": "node scripts/approve-visual-baselines.mjs",
     "test:performance": "vitest run tests/performance",
     "fixtures:release": "node scripts/generate-release-fixtures.mjs",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "video:generate": "pnpm build && pnpm --filter @scenesvg/render-worker generate"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

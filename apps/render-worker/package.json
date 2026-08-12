@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@scenesvg/ai-core": "workspace:*",
+    "@scenesvg/schema": "workspace:*",
+    "@scenesvg/svg-renderer": "workspace:*",
+    "@scenesvg/templates": "workspace:*",
+    "@scenesvg/timeline": "workspace:*",
     "pg-boss": "12.27.0",
     "playwright": "1.62.1"
   },
@@ -12,6 +17,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "generate": "node --env-file-if-exists=../../.env dist/cli/generate-video.js",
     "lint": "eslint src",
     "test": "vitest run --passWithNoTests --exclude '**/*.integration.test.ts'",
     "test:integration": "vitest run --passWithNoTests --no-file-parallelism integration",
