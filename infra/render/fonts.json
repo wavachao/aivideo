@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "fonts": [
+    { "family": "Inter", "package": "fonts-inter", "version": "4.0+ds-1" },
+    {
+      "family": "IBM Plex Mono",
+      "package": "fonts-ibm-plex",
+      "version": "6.1.1-1"
+    },
+    {
+      "family": "Noto Sans CJK",
+      "package": "fonts-noto-cjk",
+      "version": "1:20230817+repack1-3"
+    }
+  ]
+}
