@@ -50,6 +50,11 @@ export interface ProjectRepository {
     projectId: string,
     revision: number,
   ): Promise<ProjectRevisionRecord | null>;
+  getRevisionForWorkspace(
+    projectId: string,
+    revision: number,
+    workspaceId: string,
+  ): Promise<ProjectRevisionRecord | null>;
   saveRevision(input: SaveRevisionInput): Promise<ProjectRevisionRecord>;
 }
 
@@ -138,6 +143,19 @@ export class PostgresProjectRepository implements ProjectRepository {
     const result = await this.client.pool.query<RevisionRow>(
       "select * from project_revisions where project_id = $1 and revision = $2",
       [projectId, revision],
+    );
+    const row = result.rows[0];
+    return row === undefined ? null : revisionRecord(row);
+  }
+
+  async getRevisionForWorkspace(
+    projectId: string,
+    revision: number,
+    workspaceId: string,
+  ): Promise<ProjectRevisionRecord | null> {
+    const result = await this.client.pool.query<RevisionRow>(
+      "select * from project_revisions where project_id = $1 and revision = $2 and workspace_id = $3",
+      [projectId, revision, workspaceId],
     );
     const row = result.rows[0];
     return row === undefined ? null : revisionRecord(row);

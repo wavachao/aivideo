@@ -1,4 +1,8 @@
-import { PutObjectCommand, type S3Client } from "@aws-sdk/client-s3";
+import {
+  HeadObjectCommand,
+  PutObjectCommand,
+  type S3Client,
+} from "@aws-sdk/client-s3";
 
 export interface StoredAssetInput {
   readonly key: string;
@@ -8,6 +12,7 @@ export interface StoredAssetInput {
 
 export interface AssetStore {
   put(input: StoredAssetInput): Promise<void>;
+  has(key: string): Promise<boolean>;
 }
 
 export class InMemoryAssetStore implements AssetStore {
@@ -16,6 +21,10 @@ export class InMemoryAssetStore implements AssetStore {
   put(input: StoredAssetInput): Promise<void> {
     this.objects.set(input.key, Buffer.from(input.bytes));
     return Promise.resolve();
+  }
+
+  has(key: string): Promise<boolean> {
+    return Promise.resolve(this.objects.has(key));
   }
 
   keys(): string[] {
@@ -43,5 +52,24 @@ export class S3AssetStore implements AssetStore {
         ContentType: input.mediaType,
       }),
     );
+  }
+
+  async has(key: string): Promise<boolean> {
+    try {
+      await this.client.send(
+        new HeadObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
+      return true;
+    } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "$metadata" in error &&
+        (error as { $metadata?: { httpStatusCode?: number } }).$metadata
+          ?.httpStatusCode === 404
+      )
+        return false;
+      throw error;
+    }
   }
 }

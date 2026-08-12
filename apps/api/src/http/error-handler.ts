@@ -10,6 +10,8 @@ export type ApiErrorCode =
   | "AI_OUTPUT_INVALID"
   | "AI_PATCH_OUT_OF_SCOPE"
   | "ASSET_REJECTED"
+  | "RENDER_PREFLIGHT_FAILED"
+  | "RENDER_JOB_NOT_FOUND"
   | "INTERNAL_ERROR";
 
 export class AppError extends Error {

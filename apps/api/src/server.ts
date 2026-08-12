@@ -11,6 +11,8 @@ import { loadConfig } from "./config.js";
 import { createDatabaseClient } from "./db/client.js";
 import { PostgresProjectRepository } from "./projects/project-repository.js";
 import { ProjectService } from "./projects/project-service.js";
+import { PostgresRenderRepository } from "./renders/render-repository.js";
+import { RenderService } from "./renders/render-service.js";
 import type { DependencyCheck } from "./routes/health.js";
 
 const tcpCheck = (value: string, defaultPort: number): DependencyCheck => {
@@ -43,7 +45,10 @@ const objectClient = new S3Client({
     secretAccessKey: config.objectStoreSecretKey,
   },
 });
-const projects = new ProjectService(new PostgresProjectRepository(database));
+const projectRepository = new PostgresProjectRepository(database);
+const projects = new ProjectService(projectRepository);
+const assetStore = new S3AssetStore(objectClient, config.objectStoreBucket);
+const installedFonts = new Set(["Inter", "IBM Plex Mono", "Georgia"]);
 const app = buildApp({
   health: {
     database: () => database.pool.query("select 1").then(() => undefined),
@@ -51,8 +56,32 @@ const app = buildApp({
   },
   projects,
   ai: createAiDependencies(new FakeAiProvider(), projects),
-  assets: new AssetService(
-    new S3AssetStore(objectClient, config.objectStoreBucket),
+  assets: new AssetService(assetStore),
+  renders: new RenderService(
+    new PostgresRenderRepository(database),
+    projectRepository,
+    {
+      availableAssetIds: async (project) => {
+        const entries = await Promise.all(
+          project.assets.map(async (asset) => {
+            const suffix =
+              asset.mediaType === "image/svg+xml" ? "asset.svg" : "asset";
+            const exists = await assetStore.has(
+              `render/${asset.sha256}/${suffix}`,
+            );
+            return exists ? asset.id : undefined;
+          }),
+        );
+        return new Set(entries.filter((id): id is string => id !== undefined));
+      },
+      availableFontFamilies: (project) =>
+        new Set(
+          Object.values(project.brand.fonts).filter((font) =>
+            installedFonts.has(font),
+          ),
+        ),
+    },
+    "scenesvg-engine-0.0.0",
   ),
   close: async () => {
     await database.close();

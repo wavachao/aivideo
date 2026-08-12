@@ -15,9 +15,11 @@ import {
 import { registerAssetRoutes } from "./routes/assets.js";
 import { registerAiPatchRoutes } from "./routes/ai-patches.js";
 import { registerProjectRoutes } from "./routes/projects.js";
+import { registerRenderJobRoutes } from "./routes/render-jobs.js";
 import { registerSceneRoutes } from "./routes/scenes.js";
 import { registerStoryPlanRoutes } from "./routes/story-plan.js";
 import type { ProjectService } from "./projects/project-service.js";
+import type { RenderService } from "./renders/render-service.js";
 
 export interface AppDependencies {
   readonly health: HealthDependencies;
@@ -25,6 +27,7 @@ export interface AppDependencies {
   readonly close?: () => Promise<void>;
   readonly assets?: AssetService;
   readonly ai?: AiDependencies;
+  readonly renders?: RenderService;
 }
 
 export const buildApp = (dependencies: AppDependencies): FastifyInstance => {
@@ -50,6 +53,8 @@ export const buildApp = (dependencies: AppDependencies): FastifyInstance => {
     registerSceneRoutes(app, dependencies.ai.scenes);
   if (dependencies.ai !== undefined)
     registerAiPatchRoutes(app, dependencies.ai.patches);
+  if (dependencies.renders !== undefined)
+    registerRenderJobRoutes(app, dependencies.renders);
   if (dependencies.close !== undefined)
     app.addHook("onClose", dependencies.close);
   return app;

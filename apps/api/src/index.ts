@@ -16,3 +16,6 @@ export {
   type ProjectRepository,
 } from "./projects/project-repository.js";
 export { ProjectService } from "./projects/project-service.js";
+export { PostgresRenderRepository } from "./renders/render-repository.js";
+export { RenderService } from "./renders/render-service.js";
+export * from "./renders/render-types.js";

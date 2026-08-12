@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "db:migrate:test": "psql postgresql://scenesvg@127.0.0.1:55432/scenesvg_test -v ON_ERROR_STOP=1 -f src/db/migrations/0001_projects.sql",
+    "db:migrate:test": "psql postgresql://scenesvg@127.0.0.1:55432/scenesvg_test -v ON_ERROR_STOP=1 -f src/db/migrations/0001_projects.sql -f src/db/migrations/0002_render_jobs.sql",
     "lint": "eslint src",
     "test": "vitest run --passWithNoTests --exclude '**/*.integration.test.ts'",
     "test:integration": "vitest run --passWithNoTests --no-file-parallelism integration",
