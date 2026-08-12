@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "release-06-svg-asset",
+  "title": "Sanitized SVG asset",
+  "revision": 0,
+  "fps": 30,
+  "brand": {
+    "colors": {
+      "background": "#FFFFFFFF",
+      "surface": "#EEEEEEFF",
+      "textPrimary": "#111111FF",
+      "textSecondary": "#555555FF",
+      "accent": "#3366FFFF",
+      "positive": "#118833FF",
+      "warning": "#CC7700FF"
+    },
+    "fonts": { "display": "Inter", "body": "Inter", "numeric": "Inter" },
+    "radius": 12
+  },
+  "compositions": [
+    {
+      "id": "composition-6",
+      "width": 1080,
+      "height": 1920,
+      "sceneIds": ["fixture-6-scene-1"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fixture-6-scene-1",
+      "purpose": "Context",
+      "templateId": "icon-grid",
+      "durationFrames": 90,
+      "nodes": [
+        {
+          "id": "fixture-6-scene-1-background",
+          "name": "Background",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.background",
+            "stroke": "brand.colors.background",
+            "strokeWidth": 0,
+            "width": 1080,
+            "height": 1920
+          }
+        },
+        {
+          "id": "fixture-6-scene-1-title",
+          "name": "Title",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 0, "value": 0 },
+                { "frame": 14, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 72,
+            "y": 120,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Sanitized SVG asset",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 72,
+            "fontWeight": 800,
+            "lineHeight": 1.08,
+            "letterSpacing": -1,
+            "textAlign": "start",
+            "maxWidth": 936
+          }
+        },
+        {
+          "id": "fixture-6-scene-1-icon-1",
+          "name": "Icon 1",
+          "animations": [],
+          "type": "icon",
+          "props": {
+            "x": 72,
+            "y": 708,
+            "rotation": 0,
+            "opacity": 1,
+            "width": 72,
+            "height": 72,
+            "fill": "brand.colors.accent",
+            "pathData": "M8 8 H56 V56 H8 Z M20 32 H44"
+          }
+        },
+        {
+          "id": "fixture-6-scene-1-icon-2",
+          "name": "Icon 2",
+          "animations": [],
+          "type": "icon",
+          "props": {
+            "x": 540,
+            "y": 708,
+            "rotation": 0,
+            "opacity": 1,
+            "width": 72,
+            "height": 72,
+            "fill": "brand.colors.accent",
+            "pathData": "M8 8 H56 V56 H8 Z M20 32 H44"
+          }
+        },
+        {
+          "id": "fixture-6-scene-1-icon-3",
+          "name": "Icon 3",
+          "animations": [],
+          "type": "icon",
+          "props": {
+            "x": 72,
+            "y": 1128,
+            "rotation": 0,
+            "opacity": 1,
+            "width": 72,
+            "height": 72,
+            "fill": "brand.colors.accent",
+            "pathData": "M8 8 H56 V56 H8 Z M20 32 H44"
+          }
+        },
+        {
+          "id": "fixture-6-scene-1-icon-4",
+          "name": "Icon 4",
+          "animations": [],
+          "type": "icon",
+          "props": {
+            "x": 540,
+            "y": 1128,
+            "rotation": 0,
+            "opacity": 1,
+            "width": 72,
+            "height": 72,
+            "fill": "brand.colors.accent",
+            "pathData": "M8 8 H56 V56 H8 Z M20 32 H44"
+          }
+        },
+        {
+          "id": "fixture-svg-icon",
+          "name": "Sanitized SVG icon",
+          "animations": [],
+          "type": "icon",
+          "props": {
+            "x": 432,
+            "y": 1320,
+            "rotation": 0,
+            "opacity": 1,
+            "width": 216,
+            "height": 216,
+            "fill": "brand.colors.accent",
+            "assetId": "fixture-svg-asset",
+            "pathData": "M8 8 H208 V208 H8 Z M54 108 H162"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "fixture-svg-asset",
+      "kind": "svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "byteLength": 128
+    }
+  ],
+  "sourceFacts": [],
+  "seed": 105
+}

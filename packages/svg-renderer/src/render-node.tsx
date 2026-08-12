@@ -7,6 +7,8 @@ import {
 } from "react";
 
 import { controlledAssetUrl, localUrlReference } from "./escape.js";
+import { renderChartChildren } from "./render-chart.js";
+import { wrapTextLines } from "./text-layout.js";
 
 export type RenderMode = "editor" | "preview" | "export";
 
@@ -57,44 +59,6 @@ const paintProps = (node: EvaluatedNode) => ({
   stroke: node.state.stroke ?? "none",
 });
 
-const characterWidth = (character: string, fontSize: number): number => {
-  if (/\s/u.test(character)) return fontSize * 0.33;
-  return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
-    character,
-  )
-    ? fontSize
-    : fontSize * 0.55;
-};
-
-const wrapTextLines = (
-  text: string,
-  fontSize: number,
-  maxWidth: number,
-): readonly string[] => {
-  const lines: string[] = [];
-  let line = "";
-  let width = 0;
-  for (const character of text) {
-    if (character === "\n") {
-      lines.push(line);
-      line = "";
-      width = 0;
-      continue;
-    }
-    const nextWidth = characterWidth(character, fontSize);
-    if (line.length > 0 && width + nextWidth > maxWidth) {
-      lines.push(line.trimEnd());
-      line = character.trimStart();
-      width = line.length === 0 ? 0 : nextWidth;
-    } else {
-      line += character;
-      width += nextWidth;
-    }
-  }
-  lines.push(line);
-  return lines;
-};
-
 const renderText = (
   node: Extract<EvaluatedNode, { type: "text" }>,
   context: RenderContext,
@@ -108,6 +72,7 @@ const renderText = (
       fontSize: node.props.fontSize,
       fontWeight: node.props.fontWeight,
       letterSpacing: node.props.letterSpacing,
+      dominantBaseline: "hanging",
       textAnchor:
         node.props.textAlign === "start"
           ? "start"
@@ -210,31 +175,6 @@ const renderImage = (
     preserveAspectRatio: node.props.fit === "fill" ? "none" : "xMidYMid slice",
   });
 
-const renderBarChart = (
-  node: Extract<EvaluatedNode, { type: "chart" }>,
-): readonly ReactElement[] => {
-  const allValues = node.props.series.flatMap(({ values }) => values);
-  const maximum = Math.max(1, ...allValues.map((value) => Math.abs(value)));
-  const count = Math.max(1, allValues.length);
-  const barWidth = node.props.width / count;
-  let barIndex = 0;
-  return node.props.series.flatMap((series, seriesIndex) =>
-    series.values.map((value) => {
-      const height = (Math.abs(value) / maximum) * node.props.height;
-      const element = createElement("rect", {
-        key: [series.id, barIndex].join("-"),
-        x: barIndex * barWidth,
-        y: node.props.height - height,
-        width: barWidth * 0.8,
-        height,
-        fill: node.state.chartColors?.[seriesIndex] ?? "#000000FF",
-      });
-      barIndex += 1;
-      return element;
-    }),
-  );
-};
-
 const renderChart = (
   node: Extract<EvaluatedNode, { type: "chart" }>,
   context: RenderContext,
@@ -242,23 +182,7 @@ const renderChart = (
   createElement(
     "g",
     { ...commonProps(node, context), "data-chart-type": node.props.chartType },
-    node.props.chartType === "bar"
-      ? renderBarChart(node)
-      : createElement("polyline", {
-          points: node.props.series[0]?.values
-            .map((value, index, values) =>
-              [
-                (index / Math.max(1, values.length - 1)) * node.props.width,
-                node.props.height - value,
-              ].join(","),
-            )
-            .join(" "),
-          fill:
-            node.props.chartType === "line"
-              ? "none"
-              : node.state.chartColors?.[0],
-          stroke: node.state.chartColors?.[0],
-        }),
+    renderChartChildren(node),
   );
 
 const nextContext = (

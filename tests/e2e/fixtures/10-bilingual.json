@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "id": "release-10-bilingual",
+  "title": "中英 Bilingual release story",
+  "revision": 0,
+  "fps": 30,
+  "brand": {
+    "colors": {
+      "background": "#FFFFFFFF",
+      "surface": "#EEEEEEFF",
+      "textPrimary": "#111111FF",
+      "textSecondary": "#555555FF",
+      "accent": "#3366FFFF",
+      "positive": "#118833FF",
+      "warning": "#CC7700FF"
+    },
+    "fonts": { "display": "Inter", "body": "Inter", "numeric": "Inter" },
+    "radius": 12
+  },
+  "compositions": [
+    {
+      "id": "composition-10",
+      "width": 1080,
+      "height": 1920,
+      "sceneIds": ["fixture-10-scene-1", "fixture-10-scene-2"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fixture-10-scene-1",
+      "purpose": "Hook",
+      "templateId": "hook-title",
+      "durationFrames": 90,
+      "nodes": [
+        {
+          "id": "fixture-10-scene-1-background",
+          "name": "Background",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.background",
+            "stroke": "brand.colors.background",
+            "strokeWidth": 0,
+            "width": 1080,
+            "height": 1920
+          }
+        },
+        {
+          "id": "fixture-10-scene-1-accent",
+          "name": "Accent",
+          "animations": [
+            {
+              "preset": "wipe",
+              "property": "scale",
+              "keyframes": [
+                { "frame": 0, "value": [0, 1] },
+                { "frame": 14, "easing": "ease-out", "value": [1, 1] }
+              ]
+            }
+          ],
+          "type": "rect",
+          "props": {
+            "x": 72,
+            "y": 608.8,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 88,
+            "height": 12,
+            "radius": 6
+          }
+        },
+        {
+          "id": "fixture-10-scene-1-title",
+          "name": "Title",
+          "animations": [
+            {
+              "preset": "slide",
+              "property": "position",
+              "keyframes": [
+                { "frame": 0, "value": [72, 688.8] },
+                { "frame": 16, "easing": "ease-out", "value": [72, 640.8] }
+              ]
+            },
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 0, "value": 0 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 72,
+            "y": 640.8,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "中英 Bilingual release story",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 108,
+            "fontWeight": 800,
+            "lineHeight": 1.05,
+            "letterSpacing": -1,
+            "textAlign": "start",
+            "maxWidth": 936
+          }
+        },
+        {
+          "id": "fixture-10-scene-1-eyebrow",
+          "name": "Eyebrow",
+          "animations": [
+            {
+              "preset": "slide",
+              "property": "position",
+              "keyframes": [
+                { "frame": 0, "value": [72, 168] },
+                { "frame": 16, "easing": "ease-out", "value": [72, 120] }
+              ]
+            },
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 0, "value": 0 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 72,
+            "y": 120,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "RELEASE",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.1,
+            "letterSpacing": 2,
+            "textAlign": "start",
+            "maxWidth": 936
+          }
+        },
+        {
+          "id": "fixture-10-scene-1-subtitle",
+          "name": "Subtitle",
+          "animations": [
+            {
+              "preset": "slide",
+              "property": "position",
+              "keyframes": [
+                { "frame": 0, "value": [72, 1199.2] },
+                { "frame": 16, "easing": "ease-out", "value": [72, 1151.2] }
+              ]
+            },
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 0, "value": 0 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 72,
+            "y": 1151.2,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "中英 Bilingual release story / 可编辑",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 42,
+            "fontWeight": 500,
+            "lineHeight": 1.25,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 936
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture-10-scene-2",
+      "purpose": "Comparison",
+      "templateId": "comparison",
+      "durationFrames": 90,
+      "nodes": [
+        {
+          "id": "fixture-10-scene-2-background",
+          "name": "Background",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.background",
+            "stroke": "brand.colors.background",
+            "strokeWidth": 0,
+            "width": 1080,
+            "height": 1920
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-title",
+          "name": "Title",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 0, "value": 0 },
+                { "frame": 14, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 72,
+            "y": 120,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "中英 Bilingual release story",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 72,
+            "fontWeight": 800,
+            "lineHeight": 1.08,
+            "letterSpacing": -1,
+            "textAlign": "start",
+            "maxWidth": 936
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-card-1",
+          "name": "Card 1",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 72,
+            "y": 640.8,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 2,
+            "width": 936,
+            "height": 286.40000000000003,
+            "radius": 12
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-item-1",
+          "name": "Item 1",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 96,
+            "y": 664.8,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Discover",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 38,
+            "fontWeight": 650,
+            "lineHeight": 1.2,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 888
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-card-2",
+          "name": "Card 2",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 72,
+            "y": 951.2,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 2,
+            "width": 936,
+            "height": 286.40000000000003,
+            "radius": 12
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-item-2",
+          "name": "Item 2",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 96,
+            "y": 975.2,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Design",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 38,
+            "fontWeight": 650,
+            "lineHeight": 1.2,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 888
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-card-3",
+          "name": "Card 3",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 72,
+            "y": 1261.6,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 2,
+            "width": 936,
+            "height": 286.40000000000003,
+            "radius": 12
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-item-3",
+          "name": "Item 3",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 96,
+            "y": 1285.6,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Deliver",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 38,
+            "fontWeight": 650,
+            "lineHeight": 1.2,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 888
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "sourceFacts": [],
+  "seed": 109
+}

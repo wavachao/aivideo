@@ -31,7 +31,7 @@ export const useAutosave = ({
   save,
   reloadRemote,
   saveCopy,
-  delayMs = 2_000,
+  delayMs = 1_600,
 }: AutosaveInput) => {
   const baseRevision = useRef(project.revision);
   const latestProject = useRef(project);

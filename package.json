@@ -20,9 +20,13 @@
     "infra:down": "sh infra/test-postgres.sh down",
     "infra:up": "sh infra/test-postgres.sh up",
     "test:e2e": "turbo run test:e2e",
-    "test:security": "pnpm --filter @scenesvg/asset-security test",
-    "test:render": "vitest run tests/render",
-    "test:visual": "vitest run tests/visual"
+    "test:security": "pnpm --filter @scenesvg/asset-security test && pnpm --filter @scenesvg/api exec vitest run src/routes/assets.integration.test.ts src/routes/ai-patches.integration.test.ts && vitest run tests/security",
+    "test:render": "pnpm --filter @scenesvg/render-worker test:integration && vitest run tests/render tests/performance/render.performance.spec.ts",
+    "test:visual": "pnpm fixtures:release && vitest run tests/visual",
+    "visual:approve": "node scripts/approve-visual-baselines.mjs",
+    "test:performance": "vitest run tests/performance",
+    "fixtures:release": "node scripts/generate-release-fixtures.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

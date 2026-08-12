@@ -99,4 +99,80 @@ describe("AI patch persistence", () => {
     );
     await app.close();
   });
+
+  it.each([
+    {
+      name: "stale revision",
+      requestRevision: 99,
+      requestTargets: ["text-1"],
+      providerTargets: ["text-1"],
+      path: "/scenes/scene-2/nodes/text-1/props/text",
+      status: 409,
+      code: "PROJECT_REVISION_CONFLICT",
+    },
+    {
+      name: "target escape",
+      requestRevision: 0,
+      requestTargets: ["text-1"],
+      providerTargets: ["rect-1"],
+      path: "/scenes/scene-1/nodes/rect-1/props/x",
+      status: 502,
+      code: "AI_OUTPUT_INVALID",
+    },
+    {
+      name: "root tamper",
+      requestRevision: 0,
+      requestTargets: ["text-1"],
+      providerTargets: ["text-1"],
+      path: "/brand/colors/background",
+      status: 502,
+      code: "AI_OUTPUT_INVALID",
+    },
+  ])("rejects $name through the HTTP preview boundary", async (attack) => {
+    const repository = new PostgresProjectRepository(client);
+    const projects = new ProjectService(repository);
+    const project = createMinimalProject();
+    const provider = new FakeAiProvider({
+      patch: [
+        {
+          id: "provider-attack",
+          baseRevision: attack.requestRevision,
+          targetIds: attack.providerTargets,
+          operations: [{ op: "replace", path: attack.path, value: "tampered" }],
+          reason: "Synthetic attack",
+          expectedVisualChange: "None",
+          warnings: [],
+        },
+      ],
+    });
+    const app = buildApp({
+      health: {
+        database: () => Promise.resolve(),
+        objectStore: () => Promise.resolve(),
+      },
+      projects,
+      ai: createAiDependencies(provider, projects),
+    });
+    await app.inject({
+      method: "POST",
+      url: "/v1/projects",
+      headers: { "x-workspace-id": "workspace-a" },
+      payload: { project },
+    });
+    const response = await app.inject({
+      method: "POST",
+      url: `/v1/projects/${project.id}/ai-patches:preview`,
+      headers: { "x-workspace-id": "workspace-a" },
+      payload: {
+        baseRevision: attack.requestRevision,
+        targetIds: attack.requestTargets,
+        instruction: "Attempt to escape selection",
+      },
+    });
+
+    expect(response.statusCode).toBe(attack.status);
+    expect(response.json()).toMatchObject({ error: { code: attack.code } });
+    expect((await projects.get("workspace-a", project.id)).revision).toBe(0);
+    await app.close();
+  });
 });

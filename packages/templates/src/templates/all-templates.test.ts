@@ -153,4 +153,31 @@ describe("all MVP templates", () => {
       expect(scene.nodes.length).toBeGreaterThan(2);
     }
   });
+
+  it("fits a long three-point-list title inside its reserved portrait region", () => {
+    const title =
+      "Long text boundary with deterministic wrapping and explicit overflow checks for every approved release frame";
+    const scene = getTemplate("three-point-list").create({
+      sceneId: "scene-long-three-point-list",
+      composition: ratios[0],
+      slots: {
+        title,
+        item1: "First",
+        item2: "Second",
+        item3: "Third",
+      },
+      brand,
+    });
+    const node = scene.nodes.find(({ name }) => name === "Title");
+    expect(node?.type).toBe("text");
+    if (node?.type !== "text") return;
+    const charactersPerLine = Math.floor(
+      node.props.maxWidth / (node.props.fontSize * 0.56),
+    );
+    const lines = Math.ceil(title.length / charactersPerLine);
+    expect(node.props.fontSize).toBeLessThan(64);
+    expect(
+      lines * node.props.fontSize * node.props.lineHeight,
+    ).toBeLessThanOrEqual(220);
+  });
 });

@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  core:
+  static:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -50,8 +50,197 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Test with coverage
-        run: pnpm test
-
       - name: Build
         run: pnpm build
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: static-build
+          path: apps/web/dist
+          if-no-files-found: ignore
+          retention-days: 7
+
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: unit-coverage
+          path: "**/coverage"
+          if-no-files-found: ignore
+          retention-days: 7
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          {
+            POSTGRES_HOST_AUTH_METHOD: trust,
+            POSTGRES_USER: scenesvg,
+            POSTGRES_DB: scenesvg_test,
+          }
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U scenesvg -d scenesvg_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @scenesvg/api db:migrate:test
+      - run: pnpm --filter @scenesvg/api test:integration
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: integration-results
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  chromium-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: >-
+          sudo apt-get update && sudo apt-get install -y
+          fonts-inter=4.0+ds-1
+          fonts-ibm-plex=6.1.1-1
+          fonts-noto-cjk=1:20230817+repack1-3
+      - run: pnpm --filter @scenesvg/web exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm --filter @scenesvg/web exec playwright test --project=chromium
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: chromium-e2e
+          path: |
+            test-results/web
+            test-results/release/editor-ui-performance.json
+          retention-days: 7
+
+  webkit-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @scenesvg/web exec playwright install --with-deps webkit
+      - run: pnpm build
+      - run: pnpm --filter @scenesvg/web exec playwright test e2e/new-project.spec.ts --project=webkit
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: webkit-preview
+          path: test-results/web
+          retention-days: 7
+
+  security:
+    needs: integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          {
+            POSTGRES_HOST_AUTH_METHOD: trust,
+            POSTGRES_USER: scenesvg,
+            POSTGRES_DB: scenesvg_test,
+          }
+        ports: ["55432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U scenesvg -d scenesvg_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @scenesvg/api db:migrate:test
+      - run: pnpm test:security
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: security-report
+          path: test-results/release
+          retention-days: 14
+
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pnpm --filter @scenesvg/web exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm test:render
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          {
+            name: render-evidence,
+            path: test-results/render,
+            retention-days: 14,
+          }
+
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6.0.10
+        with: { version: 11.20.0, run_install: false }
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: >-
+          sudo apt-get update && sudo apt-get install -y
+          fonts-inter=4.0+ds-1
+          fonts-ibm-plex=6.1.1-1
+          fonts-noto-cjk=1:20230817+repack1-3
+      - run: pnpm --filter @scenesvg/web exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm test:visual
+      - run: pnpm exec vitest run tests/performance/editor.performance.spec.ts tests/performance/api.performance.spec.ts
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: visual-report
+          path: |
+            test-results/release
+            test-results/visual
+          retention-days: 14

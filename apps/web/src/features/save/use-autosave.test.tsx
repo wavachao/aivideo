@@ -9,6 +9,22 @@ afterEach(() => {
 });
 
 describe("useAutosave", () => {
+  it("completes the default autosave before the two-second product budget", async () => {
+    vi.useFakeTimers();
+    const save = vi.fn().mockResolvedValue({ revision: 1 });
+    const project = createMinimalProject();
+    const { rerender } = renderHook(
+      ({ commandRevision }) => useAutosave({ project, commandRevision, save }),
+      { initialProps: { commandRevision: 0 } },
+    );
+
+    rerender({ commandRevision: 1 });
+    await act(() => vi.advanceTimersByTimeAsync(1_599));
+    expect(save).not.toHaveBeenCalled();
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(save).toHaveBeenCalledOnce();
+  });
+
   it("saves two seconds after the latest project command", async () => {
     vi.useFakeTimers();
     const save = vi.fn().mockResolvedValue({ revision: 1 });

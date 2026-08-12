@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import {
   brandColor,
+  fitText,
   layoutKind,
   safeRect,
   stack,
@@ -170,28 +171,39 @@ const titleNode = (
   input: TemplateInput,
   safe: LayoutRect,
   kind: ReturnType<typeof layoutKind>,
+  titleHeight: number,
   text: string,
-): Node => ({
-  id: `${input.sceneId}-title`,
-  name: "Title",
-  type: "text",
-  props: {
-    x: safe.x,
-    y: safe.y,
-    rotation: 0,
-    opacity: 1,
+): Node => {
+  const fontSize = fitText({
     text,
-    color: brandColor("textPrimary"),
-    fontFamily: input.brand.fonts.display,
-    fontSize: kind === "portrait" ? 64 : kind === "landscape" ? 54 : 56,
-    fontWeight: 800,
-    lineHeight: 1.08,
-    letterSpacing: -1,
-    textAlign: "start",
     maxWidth: safe.width,
-  },
-  animations: [fadeTrack(0)],
-});
+    maxHeight: titleHeight - 24,
+    preferredSize: kind === "portrait" ? 64 : kind === "landscape" ? 54 : 56,
+    minSize: 32,
+    lineHeight: 1.08,
+  }).fontSize;
+  return {
+    id: `${input.sceneId}-title`,
+    name: "Title",
+    type: "text",
+    props: {
+      x: safe.x,
+      y: safe.y,
+      rotation: 0,
+      opacity: 1,
+      text,
+      color: brandColor("textPrimary"),
+      fontFamily: input.brand.fonts.display,
+      fontSize,
+      fontWeight: 800,
+      lineHeight: 1.08,
+      letterSpacing: -1,
+      textAlign: "start",
+      maxWidth: safe.width,
+    },
+    animations: [fadeTrack(0)],
+  };
+};
 
 const createThreePointList = (input: TemplateInput): Scene => {
   const slots = parseTemplateSlots(slotsSchema, input.slots);
@@ -214,7 +226,7 @@ const createThreePointList = (input: TemplateInput): Scene => {
     durationFrames: 120,
     nodes: [
       backgroundNode(input),
-      titleNode(input, safe, kind, slots.title),
+      titleNode(input, safe, kind, titleHeight, slots.title),
       ...areas.flatMap((area, index) =>
         cardNodes(input, area, items[index] ?? "", index),
       ),

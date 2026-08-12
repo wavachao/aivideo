@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "release-08-reduced-motion",
+  "title": "Reduced motion preview",
+  "revision": 0,
+  "fps": 30,
+  "brand": {
+    "colors": {
+      "background": "#FFFFFFFF",
+      "surface": "#EEEEEEFF",
+      "textPrimary": "#111111FF",
+      "textSecondary": "#555555FF",
+      "accent": "#3366FFFF",
+      "positive": "#118833FF",
+      "warning": "#CC7700FF"
+    },
+    "fonts": { "display": "Inter", "body": "Inter", "numeric": "Inter" },
+    "radius": 12
+  },
+  "compositions": [
+    {
+      "id": "composition-8",
+      "width": 1080,
+      "height": 1080,
+      "sceneIds": ["fixture-8-scene-1"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fixture-8-scene-1",
+      "purpose": "Evidence",
+      "templateId": "quote",
+      "durationFrames": 90,
+      "nodes": [
+        {
+          "id": "fixture-8-scene-1-background",
+          "name": "Background",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 0,
+            "y": 0,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.background",
+            "stroke": "brand.colors.background",
+            "strokeWidth": 0,
+            "width": 1080,
+            "height": 1080
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-title",
+          "name": "Title",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 88,
+            "y": 88,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Reduced motion preview",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 72,
+            "fontWeight": 800,
+            "lineHeight": 1.08,
+            "letterSpacing": -1,
+            "textAlign": "start",
+            "maxWidth": 904
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-quote",
+          "name": "Quote",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 88,
+            "y": 395.36,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Reduced motion preview — approved release fixture",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 48,
+            "fontWeight": 700,
+            "lineHeight": 1.18,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 904
+          }
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "sourceFacts": [
+    {
+      "id": "fixture-reduced-motion-fact",
+      "text": "Reduced-motion mode removes all fixture animation tracks.",
+      "needsVerification": false
+    }
+  ],
+  "seed": 107
+}

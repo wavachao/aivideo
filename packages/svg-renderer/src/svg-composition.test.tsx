@@ -85,6 +85,7 @@ describe("SvgComposition", () => {
       }),
     );
     expect(markup.match(/<tspan/g)).toHaveLength(4);
+    expect(markup).toContain('dominant-baseline="hanging"');
     expect(markup).toContain('x="0" dy="0"');
     expect(markup).toContain('dy="38.4"');
   });
@@ -174,7 +175,9 @@ describe("SvgComposition", () => {
     expect(markup).toContain('href="asset://missing"');
     expect(markup).toContain('preserveAspectRatio="none"');
     expect(markup).toContain('data-chart-type="line"');
+    expect(markup).toContain('points="0,90 300,0"');
     expect(markup).toContain('data-chart-type="pie"');
+    expect(markup).toContain("<circle");
     expect(markup).toContain('fill="#000000FF"');
   });
 
