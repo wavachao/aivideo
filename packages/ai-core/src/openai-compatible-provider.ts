@@ -111,7 +111,6 @@ export class OpenAiCompatibleProvider implements AiProvider {
           ],
           response_format: { type: "json_object" },
           max_tokens: this.#maxTokens,
-          thinking: { type: "disabled" },
         }),
         signal: controller.signal,
       });

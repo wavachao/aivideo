@@ -103,6 +103,7 @@ describe("OpenAiCompatibleProvider", () => {
       response_format: { type: "json_object" },
       max_tokens: 8_000,
     });
+    expect(body).not.toHaveProperty("thinking");
     expect(JSON.stringify(body)).not.toContain("provider-secret");
     expect(JSON.stringify(body)).toContain("JSON");
   });
