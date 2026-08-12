@@ -176,5 +176,13 @@ describe("generateVideo", () => {
       "scene-two",
     ]);
     expect(result.evidenceFramePaths).toHaveLength(3);
+    const report = JSON.parse(await readFile(result.reportPath, "utf8")) as {
+      readonly evidenceFrames: readonly string[];
+    };
+    expect(report.evidenceFrames).toEqual([
+      "evidence/first.png",
+      "evidence/middle.png",
+      "evidence/last.png",
+    ]);
   });
 });

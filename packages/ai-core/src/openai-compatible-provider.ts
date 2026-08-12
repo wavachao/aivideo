@@ -34,7 +34,7 @@ const endpoint = (baseUrl: string) =>
   `${baseUrl.replace(/\/+$/u, "")}/chat/completions`;
 
 const storyShape =
-  "Required shape: {id,audience,goal,language,fps,targetDurationFrames,sourceFacts:[{id,text,needsVerification}],scenes:[{id,purpose,screenText,narration,visualStructure,durationFrames,sourceFactIds,locked}]}. Use 2-20 scenes, globally unique IDs, valid purpose values, and make scene durationFrames sum exactly to targetDurationFrames.";
+  "Required shape: {id,audience,goal,language,fps,targetDurationFrames,sourceFacts:[{id,text,needsVerification}],scenes:[{id,purpose,screenText,narration,visualStructure,durationFrames,sourceFactIds,locked}]}. Use 2-20 scenes, globally unique ASCII IDs matching ^[A-Za-z0-9][A-Za-z0-9._-]*$, valid purpose values, and make scene durationFrames sum exactly to targetDurationFrames.";
 const slotContracts =
   "Slot contracts: hook-title: title; optional eyebrow, subtitle. kpi: label, value; optional context. three-point-list: title, item1, item2, item3. comparison, timeline, process: title; optional subtitle, item1, item2, item3. quote: title; optional quote, author. bar-chart, line-chart, donut-chart: title; optional label, labels as comma-separated text, values as a numeric array. icon-grid: title; optional subtitle. cta: title; optional cta, subtitle.";
 

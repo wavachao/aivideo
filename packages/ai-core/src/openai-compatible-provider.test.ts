@@ -106,6 +106,7 @@ describe("OpenAiCompatibleProvider", () => {
     expect(body).not.toHaveProperty("thinking");
     expect(JSON.stringify(body)).not.toContain("provider-secret");
     expect(JSON.stringify(body)).toContain("JSON");
+    expect(JSON.stringify(body)).toContain("ASCII IDs matching");
   });
 
   it.each([

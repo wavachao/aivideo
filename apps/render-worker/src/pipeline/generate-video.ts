@@ -9,7 +9,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, resolve } from "node:path";
+import { basename, relative, resolve, sep } from "node:path";
 
 import {
   SceneGenerationService,
@@ -291,7 +291,9 @@ export const generateVideo = async (
             totalFrames: captured.totalFrames,
             fps: project.fps,
             probe,
-            evidenceFrames: evidenceFramePaths.map((path) => basename(path)),
+            evidenceFrames: evidenceFramePaths.map((path) =>
+              relative(input.outputDirectory, path).split(sep).join("/"),
+            ),
           },
           null,
           2,
