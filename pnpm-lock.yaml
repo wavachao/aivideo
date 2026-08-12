@@ -50,6 +50,12 @@ importers:
       '@scenesvg/schema':
         specifier: workspace:*
         version: link:../../packages/schema
+      '@scenesvg/svg-renderer':
+        specifier: workspace:*
+        version: link:../../packages/svg-renderer
+      '@scenesvg/timeline':
+        specifier: workspace:*
+        version: link:../../packages/timeline
       drizzle-orm:
         specifier: ^0.45.2
         version: 0.45.2(@types/pg@8.21.0)(pg@8.22.0)

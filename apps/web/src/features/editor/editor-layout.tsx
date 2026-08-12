@@ -14,6 +14,12 @@ import {
   useAutosave,
 } from "../save/use-autosave.js";
 import { Timeline } from "../timeline/timeline.js";
+import { ExportDialog } from "../export/export-dialog.js";
+import {
+  cancelVideo,
+  loadRenderJob,
+  queueVideo,
+} from "../export/export-api-client.js";
 import { useEditorStore } from "./editor-provider.js";
 
 interface EditorLayoutProps {
@@ -30,6 +36,7 @@ interface EditorHeaderProps {
   readonly activeCompositionId: string;
   readonly onSelectComposition: (id: string) => void;
   readonly saveStatus: AutosaveStatus;
+  readonly onOpenExport: () => void;
 }
 
 const saveStatusLabel: Readonly<Record<AutosaveStatus, string>> = {
@@ -51,6 +58,7 @@ const EditorHeader = ({
   activeCompositionId,
   onSelectComposition,
   saveStatus,
+  onOpenExport,
 }: EditorHeaderProps) => (
   <header className="editor-header">
     <span className="brand-mark compact">
@@ -68,13 +76,13 @@ const EditorHeader = ({
         activeId={activeCompositionId}
         onSelect={onSelectComposition}
       />
-      <a
+      <button
         className="button button-ghost"
-        download={`${project.id}.json`}
-        href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(project))}`}
+        type="button"
+        onClick={onOpenExport}
       >
-        导出项目 JSON
-      </a>
+        导出
+      </button>
       <button
         className="button button-ghost"
         type="button"
@@ -244,6 +252,7 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
   const [activeCompositionId, setActiveCompositionId] = useState(
     project.compositions[0]?.id ?? "",
   );
+  const [exportOpen, setExportOpen] = useState(false);
   const composition =
     project.compositions.find(({ id }) => id === activeCompositionId) ??
     project.compositions[0];
@@ -268,6 +277,9 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
         redo={redo}
         activeCompositionId={composition.id}
         saveStatus={autosave.status}
+        onOpenExport={() => {
+          setExportOpen(true);
+        }}
         onSelectComposition={(id) => {
           setActiveCompositionId(id);
           const next = project.compositions.find((item) => item.id === id);
@@ -294,6 +306,19 @@ export const EditorLayout = ({ storageKey }: EditorLayoutProps) => {
         reloadRemote={autosave.reloadRemote}
         saveCopy={autosave.saveCopy}
       />
+      {exportOpen ? (
+        <ExportDialog
+          project={project}
+          compositionId={composition.id}
+          frame={playback.frame}
+          onClose={() => {
+            setExportOpen(false);
+          }}
+          onQueueVideo={(preset) => queueVideo(project, composition.id, preset)}
+          onCancelVideo={cancelVideo}
+          loadJob={loadRenderJob}
+        />
+      ) : null}
     </div>
   );
 };

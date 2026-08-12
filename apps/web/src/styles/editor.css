@@ -205,6 +205,120 @@
   opacity: 0.35;
   cursor: default;
 }
+.export-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  border: 1px solid #8067ff88;
+  border-radius: 18px;
+  background: #0e1422;
+  color: var(--ink);
+  box-shadow: 0 32px 100px #000c;
+  z-index: 20;
+}
+.export-dialog::backdrop {
+  background: #02050bcc;
+  backdrop-filter: blur(8px);
+}
+.export-dialog > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.export-dialog h2,
+.export-dialog p {
+  margin: 0;
+}
+.export-dialog > header button {
+  border: 0;
+  background: transparent;
+  color: var(--muted-strong);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.export-settings {
+  margin: 22px 0 16px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+}
+.export-settings label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.export-settings select {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #080d18;
+  color: var(--ink);
+}
+.export-settings .export-check {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+.export-dialog [role="alert"] {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #ffd9a0;
+  background: #8f570033;
+}
+.export-estimate,
+.export-ok {
+  margin-block: 12px !important;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.preflight-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.preflight-results > div {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.preflight-results h3 {
+  margin: 0;
+  font-size: 0.76rem;
+}
+.preflight-results ul {
+  margin: 9px 0 0;
+  padding-left: 18px;
+  color: var(--muted-strong);
+  font-size: 0.72rem;
+}
+.preflight-results li a {
+  margin-left: 8px;
+  color: var(--accent-bright);
+}
+.render-progress {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+.render-progress progress {
+  width: 100%;
+  accent-color: var(--accent-bright);
+}
+@media (max-width: 720px) {
+  .export-settings,
+  .preflight-results {
+    grid-template-columns: 1fr;
+  }
+}
 .ai-edit-panel {
   margin-top: 22px;
   padding-top: 18px;

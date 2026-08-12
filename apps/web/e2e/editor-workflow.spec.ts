@@ -47,8 +47,10 @@ test("complete local editor workflow stays structured and exportable", async ({
   await expect(snapshot).toContainText("结构化字幕");
   await page.getByLabel("播放头").fill("30");
 
+  await page.getByRole("button", { name: "导出", exact: true }).click();
+  await page.getByLabel("导出格式").selectOption("json");
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: "导出项目 JSON" }).click();
+  await page.getByRole("button", { name: "开始导出" }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/\.json$/u);
   await page.setViewportSize({ width: 1440, height: 1000 });

@@ -17,6 +17,8 @@
     "@scenesvg/ai-core": "workspace:*",
     "@scenesvg/asset-security": "workspace:*",
     "@scenesvg/schema": "workspace:*",
+    "@scenesvg/svg-renderer": "workspace:*",
+    "@scenesvg/timeline": "workspace:*",
     "drizzle-orm": "^0.45.2",
     "fastify": "^5.11.3",
     "pg": "^8.22.0",
