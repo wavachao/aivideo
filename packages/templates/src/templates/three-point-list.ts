@@ -44,7 +44,7 @@ const fadeTrack = (start: number): AnimationTrack => ({
   preset: "fade",
   property: "opacity",
   keyframes: [
-    { frame: start, value: 0.35 },
+    { frame: start, value: 0.75 },
     { frame: start + 12, value: 1, easing: "ease-out" },
   ],
 });
@@ -215,7 +215,10 @@ const createThreePointList = (input: TemplateInput): Scene => {
     x: safe.x,
     y: safe.y + titleHeight,
     width: safe.width,
-    height: safe.height - titleHeight,
+    height:
+      kind === "landscape"
+        ? Math.min(safe.height - titleHeight, safe.height * 0.42)
+        : safe.height - titleHeight,
   };
   const areas = cardAreas(input, content);
   const items = [slots.item1, slots.item2, slots.item3];

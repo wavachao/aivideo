@@ -173,8 +173,31 @@ describe("all MVP templates", () => {
         opacityTrack?.property === "opacity"
           ? opacityTrack.keyframes.find(({ frame }) => frame === 0)?.value
           : undefined;
-      expect(opacityAtFrameZero, templateId).not.toBe(0);
+      expect(
+        opacityAtFrameZero === undefined || opacityAtFrameZero >= 0.7,
+        templateId,
+      ).toBe(true);
     }
+  });
+
+  it("uses compact landscape list cards instead of mostly empty panels", () => {
+    const scene = getTemplate("three-point-list").create({
+      sceneId: "scene-compact-list",
+      composition: ratios[1],
+      slots: slots("three-point-list", "Compact editorial cards"),
+      brand,
+    });
+    const safe = safeRect(ratios[1]);
+    const cards = scene.nodes.filter(
+      (node) => node.type === "rect" && node.name?.startsWith("Card") === true,
+    );
+    expect(cards).toHaveLength(3);
+    expect(
+      cards.every(
+        (card) =>
+          card.type === "rect" && card.props.height <= safe.height * 0.46,
+      ),
+    ).toBe(true);
   });
 
   it("gives narrative templates distinct, content-rich visual structures", () => {

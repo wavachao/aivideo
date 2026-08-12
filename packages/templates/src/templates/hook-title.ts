@@ -64,7 +64,7 @@ const textAnimation = (x: number, y: number): readonly AnimationTrack[] => [
     preset: "fade",
     property: "opacity",
     keyframes: [
-      { frame: 0, value: 0.35 },
+      { frame: 0, value: 0.75 },
       { frame: 12, value: 1, easing: "ease-out" },
     ],
   },

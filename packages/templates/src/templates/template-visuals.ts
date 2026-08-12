@@ -24,7 +24,7 @@ const enter = (start: number): AnimationTrack => ({
   preset: "fade",
   property: "opacity",
   keyframes: [
-    { frame: start, value: 0.35 },
+    { frame: start, value: 0.75 },
     { frame: start + 12, value: 1, easing: "ease-out" },
   ],
 });
