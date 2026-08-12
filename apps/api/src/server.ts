@@ -2,6 +2,7 @@ import { connect } from "node:net";
 
 import { S3Client } from "@aws-sdk/client-s3";
 import { FakeAiProvider } from "@scenesvg/ai-core";
+import { PgBoss } from "pg-boss";
 
 import { createAiDependencies } from "./ai/ai-dependencies.js";
 import { buildApp } from "./app.js";
@@ -12,6 +13,7 @@ import { createDatabaseClient } from "./db/client.js";
 import { PostgresProjectRepository } from "./projects/project-repository.js";
 import { ProjectService } from "./projects/project-service.js";
 import { PostgresRenderRepository } from "./renders/render-repository.js";
+import { createRenderQueue } from "./renders/render-queue.js";
 import { RenderService } from "./renders/render-service.js";
 import type { DependencyCheck } from "./routes/health.js";
 
@@ -46,6 +48,8 @@ const objectClient = new S3Client({
   },
 });
 const projectRepository = new PostgresProjectRepository(database);
+const renderBoss = await new PgBoss(config.databaseUrl).start();
+await renderBoss.createQueue("render-job");
 const projects = new ProjectService(projectRepository);
 const assetStore = new S3AssetStore(objectClient, config.objectStoreBucket);
 const installedFonts = new Set(["Inter", "IBM Plex Mono", "Georgia"]);
@@ -82,8 +86,10 @@ const app = buildApp({
         ),
     },
     "scenesvg-engine-0.0.0",
+    createRenderQueue(renderBoss),
   ),
   close: async () => {
+    await renderBoss.stop({ graceful: true });
     await database.close();
     objectClient.destroy();
   },

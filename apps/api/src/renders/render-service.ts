@@ -6,6 +6,7 @@ import {
   renderIdempotencyKey,
   runRenderPreflight,
 } from "./render-preflight.js";
+import type { RenderQueue } from "./render-queue.js";
 import { type PostgresRenderRepository } from "./render-repository.js";
 import { ExportPresetSchema, type RenderJob } from "./render-types.js";
 
@@ -35,6 +36,7 @@ export class RenderService {
     private readonly projects: PostgresProjectRepository,
     private readonly inventory: RenderResourceInventory,
     private readonly engineVersion: string,
+    private readonly queue: RenderQueue,
   ) {}
 
   async create(input: CreateRenderRequest): Promise<{
@@ -76,7 +78,7 @@ export class RenderService {
       preset,
       engineVersion: this.engineVersion,
     });
-    return this.renders.create({
+    const result = await this.renders.create({
       workspaceId: input.workspaceId,
       projectId: input.projectId,
       revisionId,
@@ -85,6 +87,8 @@ export class RenderService {
       engineVersion: this.engineVersion,
       idempotencyKey,
     });
+    await this.queue.enqueue(result.job.id);
+    return result;
   }
 
   async get(workspaceId: string, jobId: string): Promise<RenderJob> {

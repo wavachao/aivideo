@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "pg-boss": "12.27.0",
     "playwright": "1.62.1"
   },
   "devDependencies": {

@@ -1,5 +1,13 @@
 import { createMinimalProject } from "@scenesvg/test-fixtures";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { buildApp } from "../app.js";
 import { createDatabaseClient, type DatabaseClient } from "../db/client.js";
@@ -28,6 +36,7 @@ describe("render job routes", () => {
     const project = createMinimalProject();
     const projects = new PostgresProjectRepository(client);
     await projects.create({ workspaceId: "workspace-a", project });
+    const enqueue = vi.fn(() => Promise.resolve());
     const renders = new RenderService(
       new PostgresRenderRepository(client),
       projects,
@@ -37,6 +46,7 @@ describe("render job routes", () => {
           new Set(Object.values(project.brand.fonts)),
       },
       "engine-1",
+      { enqueue },
     );
     const app = buildApp({
       health: {
@@ -98,6 +108,9 @@ describe("render job routes", () => {
     expect(read.statusCode).toBe(200);
     expect(crossWorkspace.statusCode).toBe(404);
     expect(cancelled.json()).toMatchObject({ status: "cancelled" });
+    expect(enqueue).toHaveBeenCalledTimes(2);
+    expect(enqueue).toHaveBeenNthCalledWith(1, jobId);
+    expect(enqueue).toHaveBeenNthCalledWith(2, jobId);
     await app.close();
   });
 
@@ -113,6 +126,7 @@ describe("render job routes", () => {
         availableFontFamilies: () => new Set(),
       },
       "engine-1",
+      { enqueue: vi.fn(() => Promise.resolve()) },
     );
     const app = buildApp({
       health: {
