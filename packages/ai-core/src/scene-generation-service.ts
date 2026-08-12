@@ -89,10 +89,17 @@ const createdScene = (
     ({ id }) => id === input.sceneId,
   );
   if (storyScene === undefined) throw new Error("STORY_SCENE_NOT_FOUND");
+  const enrichedSlots = enrichVisualSlots(
+    templateId,
+    slots,
+    storyScene.screenText,
+    storyScene.narration,
+    input.storyPlan.goal,
+  );
   const scene = getTemplate(templateId).create({
     sceneId: storyScene.id,
     composition: compositionSize(input.project),
-    slots,
+    slots: enrichedSlots,
     brand: input.project.brand,
   });
   return {
@@ -105,6 +112,65 @@ const createdScene = (
       sourceFactIds: storyScene.sourceFactIds,
     })),
   };
+};
+
+const conciseParts = (...sources: string[]): string[] => {
+  const parts = sources
+    .flatMap((source) => source.split(/[。！？.!?；;,，:：]/u))
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0)
+    .map((part) => part.slice(0, 120));
+  return [...new Set(parts)];
+};
+
+const enrichVisualSlots = (
+  templateId: (typeof templateIds)[number],
+  slots: Record<string, string | number | readonly number[]>,
+  screenText: string,
+  narration: string,
+  goal: string,
+): Record<string, string | number | readonly number[]> => {
+  const copy = conciseParts(screenText, narration, goal);
+  const pick = (index: number) =>
+    copy[index] ?? copy[0] ?? screenText.slice(0, 120);
+  const title =
+    typeof slots["title"] === "string" && slots["title"].length > 0
+      ? slots["title"]
+      : screenText;
+  if (["comparison", "timeline", "process"].includes(templateId))
+    return {
+      ...slots,
+      title,
+      subtitle: slots["subtitle"] ?? narration.slice(0, 180),
+      item1: slots["item1"] ?? pick(0),
+      item2: slots["item2"] ?? pick(1),
+      item3: slots["item3"] ?? pick(2),
+    };
+  if (templateId === "icon-grid")
+    return {
+      ...slots,
+      title,
+      subtitle: slots["subtitle"] ?? narration.slice(0, 180),
+      item1: slots["item1"] ?? pick(0),
+      item2: slots["item2"] ?? pick(1),
+      item3: slots["item3"] ?? pick(2),
+      label: slots["label"] ?? pick(3),
+    };
+  if (templateId === "quote")
+    return {
+      ...slots,
+      title,
+      quote: slots["quote"] ?? narration.slice(0, 300),
+      author: slots["author"] ?? "SOURCE NARRATION",
+    };
+  if (templateId === "cta")
+    return {
+      ...slots,
+      title,
+      subtitle: slots["subtitle"] ?? narration.slice(0, 180),
+      cta: slots["cta"] ?? goal.slice(0, 100),
+    };
+  return slots;
 };
 
 const fallbackScene = (input: GenerateSceneInput): Scene => {

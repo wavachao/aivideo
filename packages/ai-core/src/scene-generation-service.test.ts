@@ -151,4 +151,81 @@ describe("SceneGenerationService", () => {
       reason: "AI_PROVIDER_FAILED",
     });
   });
+
+  it("enriches sparse model slots with story-grounded visual copy", async () => {
+    const provider = new FakeAiProvider({
+      scene: [
+        {
+          templateId: "process",
+          slots: { title: "A sparse process" },
+        },
+      ],
+    });
+    const result = await new SceneGenerationService(provider).generate({
+      project: createMinimalProject(),
+      storyPlan: plan(),
+      sceneId: "scene-hook",
+    });
+
+    expect(result.status).toBe("ready");
+    if (result.status !== "ready") throw new Error("Expected ready scene.");
+    const renderedCopy = result.scene.nodes
+      .filter((node) => node.type === "text")
+      .map((node) => node.props.text)
+      .join(" ");
+    expect(renderedCopy).toContain("Editable by design");
+    expect(renderedCopy).not.toMatch(/步骤\s*\d/u);
+  });
+
+  it.each(["comparison", "timeline", "icon-grid", "quote", "cta"] as const)(
+    "fills every essential visual region for a sparse %s response",
+    async (templateId) => {
+      const provider = new FakeAiProvider({
+        scene: [{ templateId, slots: {} }],
+      });
+      const result = await new SceneGenerationService(provider).generate({
+        project: createMinimalProject(),
+        storyPlan: plan(),
+        sceneId: "scene-hook",
+      });
+
+      expect(result.status).toBe("ready");
+      if (result.status !== "ready") throw new Error("Expected ready scene.");
+      expect(result.scene.templateId).toBe(templateId);
+      expect(
+        result.scene.nodes.filter((node) => node.type === "text").length,
+      ).toBeGreaterThanOrEqual(4);
+    },
+  );
+
+  it("preserves complete model-authored visual slots", async () => {
+    const provider = new FakeAiProvider({
+      scene: [
+        {
+          templateId: "process",
+          slots: {
+            title: "A complete process",
+            subtitle: "Three precise stages",
+            item1: "Discover",
+            item2: "Design",
+            item3: "Deliver",
+          },
+        },
+      ],
+    });
+    const result = await new SceneGenerationService(provider).generate({
+      project: createMinimalProject(),
+      storyPlan: plan(),
+      sceneId: "scene-hook",
+    });
+
+    expect(result.status).toBe("ready");
+    if (result.status !== "ready") throw new Error("Expected ready scene.");
+    const text = result.scene.nodes
+      .filter((node) => node.type === "text")
+      .map((node) => node.props.text);
+    expect(text).toEqual(
+      expect.arrayContaining(["Discover", "Design", "Deliver"]),
+    );
+  });
 });

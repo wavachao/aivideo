@@ -36,7 +36,7 @@ const endpoint = (baseUrl: string) =>
 const storyShape =
   "Required shape: {id,audience,goal,language,fps,targetDurationFrames,sourceFacts:[{id,text,needsVerification}],scenes:[{id,purpose,screenText,narration,visualStructure,durationFrames,sourceFactIds,locked}]}. Use 2-20 scenes, globally unique ASCII IDs matching ^[A-Za-z0-9][A-Za-z0-9._-]*$, valid purpose values, and make scene durationFrames sum exactly to targetDurationFrames. visualStructure must be exactly one available template ID, never a prose description.";
 const slotContracts =
-  "Slot contracts: hook-title: title; optional eyebrow, subtitle. kpi: label, value; optional context. three-point-list: title, item1, item2, item3. comparison, timeline, process: title; optional subtitle, item1, item2, item3. quote: title; optional quote, author. bar-chart, line-chart, donut-chart: title; optional label, labels as comma-separated text, values as a numeric array. icon-grid: title; optional subtitle. cta: title; optional cta, subtitle.";
+  "Slot contracts: hook-title: title, eyebrow, subtitle. kpi: label, value, context. three-point-list: title, item1, item2, item3. comparison, timeline, process: title, subtitle, item1, item2, item3. quote: title, quote, author. bar-chart, line-chart, donut-chart: title, label, labels as comma-separated text, values as a numeric array. icon-grid: title, subtitle, item1, item2, item3, label. cta: title, cta, subtitle. Populate every listed visual slot with concise, story-grounded copy. Never use generic filler such as Step 1, Feature, Lorem ipsum, or repeated title text.";
 
 const systemPrompt = (operation: "story" | "scene" | "patch") => {
   const safety =

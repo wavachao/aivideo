@@ -50,7 +50,7 @@ const fade = (delay: number): readonly AnimationTrack[] => [
     preset: "fade",
     property: "opacity",
     keyframes: [
-      { frame: delay, value: 0 },
+      { frame: delay, value: 0.35 },
       { frame: delay + 12, value: 1, easing: "ease-out" },
     ],
   },

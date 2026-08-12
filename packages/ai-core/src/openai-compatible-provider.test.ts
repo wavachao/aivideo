@@ -201,6 +201,12 @@ describe("OpenAiCompatibleProvider", () => {
     expect(requestBody(fetcher.mock.calls[0]?.[1])).toContain(
       "three-point-list: title, item1, item2, item3",
     );
+    expect(requestBody(fetcher.mock.calls[0]?.[1])).toContain(
+      "Populate every listed visual slot",
+    );
+    expect(requestBody(fetcher.mock.calls[0]?.[1])).toContain(
+      "Never use generic filler",
+    );
     expect(requestBody(fetcher.mock.calls[1]?.[1])).toContain("revision-safe");
   });
 

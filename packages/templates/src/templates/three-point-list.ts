@@ -44,7 +44,7 @@ const fadeTrack = (start: number): AnimationTrack => ({
   preset: "fade",
   property: "opacity",
   keyframes: [
-    { frame: start, value: 0 },
+    { frame: start, value: 0.35 },
     { frame: start + 12, value: 1, easing: "ease-out" },
   ],
 });

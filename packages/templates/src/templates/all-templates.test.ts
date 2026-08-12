@@ -116,7 +116,7 @@ describe("all MVP templates", () => {
     }
   });
 
-  it("stacks card layouts vertically in portrait compositions", () => {
+  it("reflows comparison panels vertically in portrait compositions", () => {
     const portrait = getTemplate("comparison").create({
       sceneId: "scene-comparison-portrait",
       composition: ratios[0],
@@ -130,15 +130,17 @@ describe("all MVP templates", () => {
       brand,
     });
     const portraitCards = portrait.nodes.filter(
-      (node) => node.type === "rect" && node.name?.startsWith("Card") === true,
+      (node) =>
+        node.type === "rect" && node.name?.startsWith("Comparison") === true,
     );
     const landscapeCards = landscape.nodes.filter(
-      (node) => node.type === "rect" && node.name?.startsWith("Card") === true,
+      (node) =>
+        node.type === "rect" && node.name?.startsWith("Comparison") === true,
     );
 
     expect(new Set(portraitCards.map(({ props }) => props.x)).size).toBe(1);
-    expect(new Set(portraitCards.map(({ props }) => props.y)).size).toBe(3);
-    expect(new Set(landscapeCards.map(({ props }) => props.x)).size).toBe(3);
+    expect(new Set(portraitCards.map(({ props }) => props.y)).size).toBe(2);
+    expect(new Set(landscapeCards.map(({ props }) => props.x)).size).toBe(2);
     expect(new Set(landscapeCards.map(({ props }) => props.y)).size).toBe(1);
   });
 
@@ -151,6 +153,53 @@ describe("all MVP templates", () => {
         brand,
       });
       expect(scene.nodes.length).toBeGreaterThan(2);
+    }
+  });
+
+  it("keeps the title visible on frame zero instead of opening on an empty canvas", () => {
+    for (const templateId of templateIds) {
+      const scene = getTemplate(templateId).create({
+        sceneId: `scene-visible-${templateId}`,
+        composition: ratios[1],
+        slots: slots(templateId, "A visible opening statement"),
+        brand,
+      });
+      const essentialText = scene.nodes.find(({ type }) => type === "text");
+      expect(essentialText?.type).toBe("text");
+      const opacityTrack = essentialText?.animations.find(
+        ({ property }) => property === "opacity",
+      );
+      const opacityAtFrameZero =
+        opacityTrack?.property === "opacity"
+          ? opacityTrack.keyframes.find(({ frame }) => frame === 0)?.value
+          : undefined;
+      expect(opacityAtFrameZero, templateId).not.toBe(0);
+    }
+  });
+
+  it("gives narrative templates distinct, content-rich visual structures", () => {
+    const expected = {
+      comparison: { minimumText: 6, marker: "versus" },
+      timeline: { minimumText: 7, marker: "connector" },
+      process: { minimumText: 7, marker: "flow" },
+      quote: { minimumText: 4, marker: "quote-mark" },
+      "icon-grid": { minimumText: 6, marker: "icon-label" },
+      cta: { minimumText: 4, marker: "cta-button" },
+    } as const;
+    for (const [templateId, quality] of Object.entries(expected)) {
+      const scene = getTemplate(templateId).create({
+        sceneId: `scene-rich-${templateId}`,
+        composition: ratios[1],
+        slots: sharedSlots("Professional visual storytelling"),
+        brand,
+      });
+      expect(
+        scene.nodes.filter(({ type }) => type === "text").length,
+      ).toBeGreaterThanOrEqual(quality.minimumText);
+      expect(scene.nodes.some(({ name }) => name === quality.marker)).toBe(
+        true,
+      );
+      expect(JSON.stringify(scene)).not.toMatch(/步骤\s*\d/u);
     }
   });
 
