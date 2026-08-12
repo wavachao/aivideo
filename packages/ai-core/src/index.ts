@@ -1,4 +1,5 @@
 export * from "./fake-provider.js";
+export * from "./openai-compatible-provider.js";
 export * from "./apply-patch.js";
 export * from "./patch-service.js";
 export * from "./prompt-contract.js";

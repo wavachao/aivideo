@@ -1,10 +1,10 @@
 import { connect } from "node:net";
 
 import { S3Client } from "@aws-sdk/client-s3";
-import { FakeAiProvider } from "@scenesvg/ai-core";
 import { PgBoss } from "pg-boss";
 
 import { createAiDependencies } from "./ai/ai-dependencies.js";
+import { createConfiguredAiProvider } from "./ai/configured-provider.js";
 import { buildApp } from "./app.js";
 import { AssetService } from "./assets/asset-service.js";
 import { S3AssetStore } from "./assets/asset-store.js";
@@ -59,7 +59,7 @@ const app = buildApp({
     objectStore: tcpCheck(config.objectStoreEndpoint, 9000),
   },
   projects,
-  ai: createAiDependencies(new FakeAiProvider(), projects),
+  ai: createAiDependencies(createConfiguredAiProvider(config.ai), projects),
   assets: new AssetService(assetStore),
   renders: new RenderService(
     new PostgresRenderRepository(database),
