@@ -45,7 +45,7 @@ describe("TemplateControls", () => {
 
     const output = screen.getByLabelText("template project");
     expect(output).toHaveTextContent('"templateId":"comparison"');
-    expect(output).toHaveTextContent('"name":"Card 1"');
+    expect(output).toHaveTextContent('"name":"Comparison left"');
     expect(output).toHaveTextContent('"layoutOverrides"');
   });
 });

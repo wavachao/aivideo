@@ -92,7 +92,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -130,7 +130,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -168,7 +168,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -212,7 +212,47 @@
             "stroke": "brand.colors.background",
             "strokeWidth": 0,
             "width": 1080,
-            "height": 1920
+            "height": 1920,
+            "radius": 0
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-chapter-rule",
+          "name": "Chapter rule",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 72,
+            "y": 120,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 56,
+            "height": 8,
+            "radius": 4
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-chapter",
+          "name": "Chapter",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 148,
+            "y": 120,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "COMPARISON",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 860
           }
         },
         {
@@ -223,143 +263,227 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
-                { "frame": 14, "easing": "ease-out", "value": 1 }
+                { "frame": 0, "value": 0.75 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
           ],
           "type": "text",
           "props": {
             "x": 72,
-            "y": 120,
+            "y": 176,
             "rotation": 0,
             "opacity": 1,
             "text": "中英 Bilingual release story",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 72,
+            "fontSize": 66,
             "fontWeight": 800,
-            "lineHeight": 1.08,
-            "letterSpacing": -1,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
             "textAlign": "start",
             "maxWidth": 936
           }
         },
         {
-          "id": "fixture-10-scene-2-card-1",
-          "name": "Card 1",
+          "id": "fixture-10-scene-2-footer",
+          "name": "Footer",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 72,
+            "y": 1766,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "SCENESVG  /  EDITABLE MOTION",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 936
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-compare-left",
+          "name": "Comparison left",
           "animations": [],
           "type": "rect",
           "props": {
             "x": 72,
-            "y": 640.8,
+            "y": 590.4000000000001,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.surface",
+            "strokeWidth": 0,
+            "width": 936,
+            "height": 439.6,
+            "radius": 24
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-compare-right",
+          "name": "Comparison right",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 72,
+            "y": 1058,
             "rotation": 0,
             "opacity": 1,
             "fill": "brand.colors.surface",
             "stroke": "brand.colors.accent",
             "strokeWidth": 2,
             "width": 936,
-            "height": 286.40000000000003,
-            "radius": 12
+            "height": 439.6,
+            "radius": 24
           }
         },
         {
-          "id": "fixture-10-scene-2-item-1",
-          "name": "Item 1",
+          "id": "fixture-10-scene-2-before",
+          "name": "Before label",
           "animations": [],
           "type": "text",
           "props": {
-            "x": 96,
-            "y": 664.8,
+            "x": 100,
+            "y": 618.4000000000001,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "BEFORE",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 880
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-before-copy",
+          "name": "Before copy",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 4, "value": 0.75 },
+                { "frame": 16, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 100,
+            "y": 684.4000000000001,
             "rotation": 0,
             "opacity": 1,
             "text": "Discover",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 38,
-            "fontWeight": 650,
-            "lineHeight": 1.2,
+            "fontSize": 40,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
             "letterSpacing": 0,
             "textAlign": "start",
-            "maxWidth": 888
+            "maxWidth": 880
           }
         },
         {
-          "id": "fixture-10-scene-2-card-2",
-          "name": "Card 2",
-          "animations": [],
-          "type": "rect",
-          "props": {
-            "x": 72,
-            "y": 951.2,
-            "rotation": 0,
-            "opacity": 1,
-            "fill": "brand.colors.surface",
-            "stroke": "brand.colors.accent",
-            "strokeWidth": 2,
-            "width": 936,
-            "height": 286.40000000000003,
-            "radius": 12
-          }
-        },
-        {
-          "id": "fixture-10-scene-2-item-2",
-          "name": "Item 2",
+          "id": "fixture-10-scene-2-after",
+          "name": "After label",
           "animations": [],
           "type": "text",
           "props": {
-            "x": 96,
-            "y": 975.2,
+            "x": 100,
+            "y": 1086,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "AFTER",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 800,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 880
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-after-copy",
+          "name": "After copy",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 8, "value": 0.75 },
+                { "frame": 20, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 100,
+            "y": 1152,
             "rotation": 0,
             "opacity": 1,
             "text": "Design",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 38,
-            "fontWeight": 650,
-            "lineHeight": 1.2,
+            "fontSize": 40,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
             "letterSpacing": 0,
             "textAlign": "start",
-            "maxWidth": 888
+            "maxWidth": 880
           }
         },
         {
-          "id": "fixture-10-scene-2-card-3",
-          "name": "Card 3",
-          "animations": [],
-          "type": "rect",
-          "props": {
-            "x": 72,
-            "y": 1261.6,
-            "rotation": 0,
-            "opacity": 1,
-            "fill": "brand.colors.surface",
-            "stroke": "brand.colors.accent",
-            "strokeWidth": 2,
-            "width": 936,
-            "height": 286.40000000000003,
-            "radius": 12
-          }
-        },
-        {
-          "id": "fixture-10-scene-2-item-3",
-          "name": "Item 3",
+          "id": "fixture-10-scene-2-verdict",
+          "name": "Verdict",
           "animations": [],
           "type": "text",
           "props": {
-            "x": 96,
-            "y": 1285.6,
+            "x": 100,
+            "y": 1403.6,
             "rotation": 0,
             "opacity": 1,
             "text": "Deliver",
-            "color": "brand.colors.textPrimary",
+            "color": "brand.colors.textSecondary",
             "fontFamily": "Inter",
-            "fontSize": 38,
-            "fontWeight": 650,
-            "lineHeight": 1.2,
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
             "letterSpacing": 0,
             "textAlign": "start",
-            "maxWidth": 888
+            "maxWidth": 880
+          }
+        },
+        {
+          "id": "fixture-10-scene-2-versus",
+          "name": "versus",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 932,
+            "y": 1004,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "VS",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 36,
+            "fontWeight": 900,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "center",
+            "maxWidth": 60
           }
         }
       ]

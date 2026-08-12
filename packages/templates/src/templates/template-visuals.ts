@@ -342,7 +342,7 @@ const sequenceNodes = (
         mode === "timeline" ? "connector" : "flow",
         safe.x + 28,
         top + 36,
-        safe.x + 28,
+        safe.x + 34,
         top + stepHeight * 3 + 32,
         6,
       ),
@@ -356,7 +356,7 @@ const sequenceNodes = (
         safe.x + 30,
         top + 40,
         safe.x + safe.width - 30,
-        top + 40,
+        top + 46,
         6,
       ),
     );

@@ -46,7 +46,47 @@
             "stroke": "brand.colors.background",
             "strokeWidth": 0,
             "width": 1080,
-            "height": 1080
+            "height": 1080,
+            "radius": 0
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-chapter-rule",
+          "name": "Chapter rule",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 88,
+            "y": 88,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 56,
+            "height": 8,
+            "radius": 4
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-chapter",
+          "name": "Chapter",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 164,
+            "y": 88,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "QUOTE",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 828
           }
         },
         {
@@ -56,39 +96,120 @@
           "type": "text",
           "props": {
             "x": 88,
-            "y": 88,
+            "y": 144,
             "rotation": 0,
             "opacity": 1,
             "text": "Reduced motion preview",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 72,
+            "fontSize": 58,
             "fontWeight": 800,
-            "lineHeight": 1.08,
-            "letterSpacing": -1,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
             "textAlign": "start",
             "maxWidth": 904
           }
         },
         {
-          "id": "fixture-8-scene-1-quote",
-          "name": "Quote",
+          "id": "fixture-8-scene-1-footer",
+          "name": "Footer",
           "animations": [],
           "type": "text",
           "props": {
             "x": 88,
-            "y": 395.36,
+            "y": 958,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "SCENESVG  /  EDITABLE MOTION",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 904
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-quote-panel",
+          "name": "Quote panel",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 88,
+            "y": 368.24,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.surface",
+            "strokeWidth": 0,
+            "width": 904,
+            "height": 442.96,
+            "radius": 28
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-quote-mark",
+          "name": "quote-mark",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 122,
+            "y": 376.24,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "“",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 112,
+            "fontWeight": 900,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 150
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-quote-copy",
+          "name": "Quote copy",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 238,
+            "y": 426.24,
             "rotation": 0,
             "opacity": 1,
             "text": "Reduced motion preview — approved release fixture",
-            "color": "brand.colors.accent",
+            "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 48,
-            "fontWeight": 700,
-            "lineHeight": 1.18,
+            "fontSize": 42,
+            "fontWeight": 750,
+            "lineHeight": 1.16,
             "letterSpacing": 0,
             "textAlign": "start",
-            "maxWidth": 904
+            "maxWidth": 694
+          }
+        },
+        {
+          "id": "fixture-8-scene-1-quote-author",
+          "name": "Quote author",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 238,
+            "y": 693.6800000000001,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "SceneSVG",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 694
           }
         }
       ]

@@ -92,7 +92,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -130,7 +130,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -168,7 +168,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -223,7 +223,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
+                { "frame": 0, "value": 0.75 },
                 { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -261,7 +261,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 8, "value": 0 },
+                { "frame": 8, "value": 0.75 },
                 { "frame": 20, "easing": "ease-out", "value": 1 }
               ]
             }
@@ -318,7 +318,7 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 18, "value": 0 },
+                { "frame": 18, "value": 0.75 },
                 { "frame": 30, "easing": "ease-out", "value": 1 }
               ]
             }

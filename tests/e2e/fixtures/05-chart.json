@@ -50,7 +50,47 @@
             "stroke": "brand.colors.background",
             "strokeWidth": 0,
             "width": 1920,
-            "height": 1080
+            "height": 1080,
+            "radius": 0
+          }
+        },
+        {
+          "id": "fixture-5-scene-1-chapter-rule",
+          "name": "Chapter rule",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 120,
+            "y": 72,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 56,
+            "height": 8,
+            "radius": 4
+          }
+        },
+        {
+          "id": "fixture-5-scene-1-chapter",
+          "name": "Chapter",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 196,
+            "y": 72,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "BAR · CHART",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 1604
           }
         },
         {
@@ -61,26 +101,65 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
-                { "frame": 14, "easing": "ease-out", "value": 1 }
+                { "frame": 0, "value": 0.75 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
           ],
           "type": "text",
           "props": {
             "x": 120,
-            "y": 72,
+            "y": 128,
             "rotation": 0,
             "opacity": 1,
             "text": "Semantic chart narrative",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 72,
+            "fontSize": 58,
             "fontWeight": 800,
-            "lineHeight": 1.08,
-            "letterSpacing": -1,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
             "textAlign": "start",
             "maxWidth": 1680
+          }
+        },
+        {
+          "id": "fixture-5-scene-1-footer",
+          "name": "Footer",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 120,
+            "y": 974,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "SCENESVG  /  EDITABLE MOTION",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 1680
+          }
+        },
+        {
+          "id": "fixture-5-scene-1-chart-panel",
+          "name": "Chart panel",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 120,
+            "y": 362.16,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.surface",
+            "strokeWidth": 0,
+            "width": 1680,
+            "height": 496.08000000000004,
+            "radius": 28
           }
         },
         {
@@ -91,19 +170,19 @@
               "preset": "pop",
               "property": "scale",
               "keyframes": [
-                { "frame": 0, "value": [0.9, 0.9] },
+                { "frame": 0, "value": [0.94, 0.94] },
                 { "frame": 18, "easing": "ease-out", "value": [1, 1] }
               ]
             }
           ],
           "type": "chart",
           "props": {
-            "x": 120,
-            "y": 352.8,
+            "x": 152,
+            "y": 394.16,
             "rotation": 0,
             "opacity": 1,
-            "width": 1680,
-            "height": 542.88,
+            "width": 1142.4,
+            "height": 393.12,
             "chartType": "bar",
             "labels": ["一", "二", "三"],
             "series": [
@@ -115,6 +194,57 @@
               }
             ],
             "showLegend": true
+          }
+        },
+        {
+          "id": "fixture-5-scene-1-chart-label",
+          "name": "Chart label",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 1363.2,
+            "y": 420.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Release series",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 369.6
+          }
+        },
+        {
+          "id": "fixture-5-scene-1-chart-value",
+          "name": "Chart value",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 6, "value": 0.75 },
+                { "frame": 18, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 1363.2,
+            "y": 480.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "42",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 64,
+            "fontWeight": 900,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 369.6
           }
         }
       ]
@@ -139,7 +269,47 @@
             "stroke": "brand.colors.background",
             "strokeWidth": 0,
             "width": 1920,
-            "height": 1080
+            "height": 1080,
+            "radius": 0
+          }
+        },
+        {
+          "id": "fixture-5-scene-2-chapter-rule",
+          "name": "Chapter rule",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 120,
+            "y": 72,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 56,
+            "height": 8,
+            "radius": 4
+          }
+        },
+        {
+          "id": "fixture-5-scene-2-chapter",
+          "name": "Chapter",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 196,
+            "y": 72,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "LINE · CHART",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 1604
           }
         },
         {
@@ -150,26 +320,65 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
-                { "frame": 14, "easing": "ease-out", "value": 1 }
+                { "frame": 0, "value": 0.75 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
           ],
           "type": "text",
           "props": {
             "x": 120,
-            "y": 72,
+            "y": 128,
             "rotation": 0,
             "opacity": 1,
             "text": "Semantic chart narrative",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 72,
+            "fontSize": 58,
             "fontWeight": 800,
-            "lineHeight": 1.08,
-            "letterSpacing": -1,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
             "textAlign": "start",
             "maxWidth": 1680
+          }
+        },
+        {
+          "id": "fixture-5-scene-2-footer",
+          "name": "Footer",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 120,
+            "y": 974,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "SCENESVG  /  EDITABLE MOTION",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 1680
+          }
+        },
+        {
+          "id": "fixture-5-scene-2-chart-panel",
+          "name": "Chart panel",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 120,
+            "y": 362.16,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.surface",
+            "strokeWidth": 0,
+            "width": 1680,
+            "height": 496.08000000000004,
+            "radius": 28
           }
         },
         {
@@ -180,19 +389,19 @@
               "preset": "pop",
               "property": "scale",
               "keyframes": [
-                { "frame": 0, "value": [0.9, 0.9] },
+                { "frame": 0, "value": [0.94, 0.94] },
                 { "frame": 18, "easing": "ease-out", "value": [1, 1] }
               ]
             }
           ],
           "type": "chart",
           "props": {
-            "x": 120,
-            "y": 352.8,
+            "x": 152,
+            "y": 394.16,
             "rotation": 0,
             "opacity": 1,
-            "width": 1680,
-            "height": 542.88,
+            "width": 1142.4,
+            "height": 393.12,
             "chartType": "line",
             "labels": ["一", "二", "三"],
             "series": [
@@ -204,6 +413,57 @@
               }
             ],
             "showLegend": true
+          }
+        },
+        {
+          "id": "fixture-5-scene-2-chart-label",
+          "name": "Chart label",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 1363.2,
+            "y": 420.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Release series",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 369.6
+          }
+        },
+        {
+          "id": "fixture-5-scene-2-chart-value",
+          "name": "Chart value",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 6, "value": 0.75 },
+                { "frame": 18, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 1363.2,
+            "y": 480.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "42",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 64,
+            "fontWeight": 900,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 369.6
           }
         }
       ]
@@ -228,7 +488,47 @@
             "stroke": "brand.colors.background",
             "strokeWidth": 0,
             "width": 1920,
-            "height": 1080
+            "height": 1080,
+            "radius": 0
+          }
+        },
+        {
+          "id": "fixture-5-scene-3-chapter-rule",
+          "name": "Chapter rule",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 120,
+            "y": 72,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 56,
+            "height": 8,
+            "radius": 4
+          }
+        },
+        {
+          "id": "fixture-5-scene-3-chapter",
+          "name": "Chapter",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 196,
+            "y": 72,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "DONUT · CHART",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 1604
           }
         },
         {
@@ -239,26 +539,65 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
-                { "frame": 14, "easing": "ease-out", "value": 1 }
+                { "frame": 0, "value": 0.75 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
           ],
           "type": "text",
           "props": {
             "x": 120,
-            "y": 72,
+            "y": 128,
             "rotation": 0,
             "opacity": 1,
             "text": "Semantic chart narrative",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 72,
+            "fontSize": 58,
             "fontWeight": 800,
-            "lineHeight": 1.08,
-            "letterSpacing": -1,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
             "textAlign": "start",
             "maxWidth": 1680
+          }
+        },
+        {
+          "id": "fixture-5-scene-3-footer",
+          "name": "Footer",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 120,
+            "y": 974,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "SCENESVG  /  EDITABLE MOTION",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 1680
+          }
+        },
+        {
+          "id": "fixture-5-scene-3-chart-panel",
+          "name": "Chart panel",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 120,
+            "y": 362.16,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.surface",
+            "strokeWidth": 0,
+            "width": 1680,
+            "height": 496.08000000000004,
+            "radius": 28
           }
         },
         {
@@ -269,19 +608,19 @@
               "preset": "pop",
               "property": "scale",
               "keyframes": [
-                { "frame": 0, "value": [0.9, 0.9] },
+                { "frame": 0, "value": [0.94, 0.94] },
                 { "frame": 18, "easing": "ease-out", "value": [1, 1] }
               ]
             }
           ],
           "type": "chart",
           "props": {
-            "x": 120,
-            "y": 352.8,
+            "x": 152,
+            "y": 394.16,
             "rotation": 0,
             "opacity": 1,
-            "width": 1680,
-            "height": 542.88,
+            "width": 1142.4,
+            "height": 393.12,
             "chartType": "donut",
             "labels": ["一", "二", "三"],
             "series": [
@@ -293,6 +632,57 @@
               }
             ],
             "showLegend": true
+          }
+        },
+        {
+          "id": "fixture-5-scene-3-chart-label",
+          "name": "Chart label",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 1363.2,
+            "y": 420.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Release series",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 369.6
+          }
+        },
+        {
+          "id": "fixture-5-scene-3-chart-value",
+          "name": "Chart value",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 6, "value": 0.75 },
+                { "frame": 18, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 1363.2,
+            "y": 480.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "42",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 64,
+            "fontWeight": 900,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 369.6
           }
         }
       ]

@@ -11,3 +11,4 @@ test-results/
 *.tsbuildinfo
 .DS_Store
 artifacts/generated-video/
+artifacts/generated-video-*/

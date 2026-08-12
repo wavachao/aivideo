@@ -1,7 +1,7 @@
 # Real DeepSeek narrated-video acceptance
 
 Date: 2026-08-12  
-Branch: `codex/real-video-pipeline`
+Branch: `codex/video-visual-quality`
 
 ## Scope
 
@@ -25,37 +25,47 @@ No API key is present in this document or any generated artifact.
 ```bash
 pnpm video:generate -- \
   --script examples/scenesvg-demo.zh-CN.txt \
-  --output artifacts/generated-video \
+  --output artifacts/generated-video-final \
   --duration 30 \
   --ratio 16:9 \
+  --use-case "产品叙事" \
+  --audience "需要高质量视频的产品与创意团队" \
+  --goal "呈现结构化、可编辑且专业的视频创作方式" \
+  --language zh-CN \
   --style editorial \
-  --brand midnight
+  --brand paper \
+  --speech-rate +8%
 ```
 
 Exit code: `0`.
 
 ## Result
 
-- Story plan: 8 independently generated scenes.
-- Semantic templates: `hook-title`, `comparison`, `process`,
-  `three-point-list`, `timeline`, `icon-grid`, `quote`, and `cta`.
-- Narration-safe duration: 2,418 frames at 30 fps (80.6 seconds). The requested
+- Story plan: 7 independently generated scenes.
+- Semantic templates: `hook-title`, `three-point-list`, `quote`, `process`,
+  `icon-grid`, `comparison`, and `cta`.
+- Narration-safe duration: 2,633 frames at 30 fps (87.77 seconds). The requested
   30-second target was extended because the generated narration was longer;
   no sentence was truncated.
 - Video: 1920×1080 H.264 High, yuv420p, BT.709.
 - Audio: AAC LC, 24 kHz mono.
-- Video duration: 80.6 seconds.
-- Audio duration: 80.6 seconds.
-- Artifact size: 1,600,569 bytes.
+- Video duration: 87.77 seconds.
+- Audio duration: 87.77 seconds.
+- Artifact size: 1,813,277 bytes.
 - Video SHA-256:
-  `c71d7084a779d1f4c115900f52032a9750727c4c287f94bbe69c15d794ab8c4c`.
+  `0d4e573bf7236b7475fe0f4cb76c0854fcaf14bf427425b66eba30d5217855a0`.
 - FFmpeg decoded the complete file with exit code `0`.
-- Audio scan: mean `-19.7 dB`, peak `-1.6 dB`.
+- Audio scan: mean `-19.7 dB`, peak `-2.1 dB`.
 - Secret scan against the configured API key: passed.
 - First, middle, and last evidence-frame hashes are distinct.
+- Scene-center contact sheet visually inspected: all seven scenes contain
+  legible content; no blank scene, generic numbered placeholder, or repeated
+  one-layout-for-all fallback remains.
+- Frame-zero inspection passed: the hook title and supporting copy are already
+  legible while the restrained fade completes.
 
 The machine-readable evidence is written to
-`artifacts/generated-video/report.json`; the final Project Scene Graph and
+`artifacts/generated-video-final/report.json`; the final Project Scene Graph and
 validated story plan are written beside it. Generated media is intentionally
 ignored by Git because it may contain user-authorized source content and
 provider-derived narration.

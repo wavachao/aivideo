@@ -46,7 +46,47 @@
             "stroke": "brand.colors.background",
             "strokeWidth": 0,
             "width": 1080,
-            "height": 1080
+            "height": 1080,
+            "radius": 0
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-chapter-rule",
+          "name": "Chapter rule",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 88,
+            "y": 88,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 56,
+            "height": 8,
+            "radius": 4
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-chapter",
+          "name": "Chapter",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 164,
+            "y": 88,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "CTA",
+            "color": "brand.colors.textSecondary",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 828
           }
         },
         {
@@ -57,47 +97,164 @@
               "preset": "fade",
               "property": "opacity",
               "keyframes": [
-                { "frame": 0, "value": 0 },
-                { "frame": 14, "easing": "ease-out", "value": 1 }
+                { "frame": 0, "value": 0.75 },
+                { "frame": 12, "easing": "ease-out", "value": 1 }
               ]
             }
           ],
           "type": "text",
           "props": {
             "x": 88,
-            "y": 88,
+            "y": 144,
             "rotation": 0,
             "opacity": 1,
             "text": "Square metric call to action",
             "color": "brand.colors.textPrimary",
             "fontFamily": "Inter",
-            "fontSize": 72,
+            "fontSize": 58,
             "fontWeight": 800,
-            "lineHeight": 1.08,
-            "letterSpacing": -1,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
             "textAlign": "start",
             "maxWidth": 904
           }
         },
         {
-          "id": "fixture-4-scene-1-quote",
-          "name": "Quote",
+          "id": "fixture-4-scene-1-footer",
+          "name": "Footer",
           "animations": [],
           "type": "text",
           "props": {
             "x": 88,
-            "y": 395.36,
+            "y": 958,
             "rotation": 0,
             "opacity": 1,
-            "text": "Square metric call to action — approved release fixture",
-            "color": "brand.colors.accent",
+            "text": "SCENESVG  /  EDITABLE MOTION",
+            "color": "brand.colors.textSecondary",
             "fontFamily": "Inter",
-            "fontSize": 48,
-            "fontWeight": 700,
-            "lineHeight": 1.18,
-            "letterSpacing": 0,
+            "fontSize": 32,
+            "fontWeight": 600,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
             "textAlign": "start",
             "maxWidth": 904
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-cta-panel",
+          "name": "CTA panel",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 88,
+            "y": 368.24,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.surface",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 2,
+            "width": 904,
+            "height": 433.91999999999996,
+            "radius": 32
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-cta-kicker",
+          "name": "CTA kicker",
+          "animations": [],
+          "type": "text",
+          "props": {
+            "x": 128,
+            "y": 406.24,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "YOUR NEXT FRAME",
+            "color": "brand.colors.accent",
+            "fontFamily": "Inter",
+            "fontSize": 32,
+            "fontWeight": 800,
+            "lineHeight": 1.16,
+            "letterSpacing": 1,
+            "textAlign": "start",
+            "maxWidth": 824
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-cta-copy",
+          "name": "CTA copy",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 4, "value": 0.75 },
+                { "frame": 16, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 128,
+            "y": 472.24,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "Square metric call to action subtitle",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 38,
+            "fontWeight": 650,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 824
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-cta-button-bg",
+          "name": "cta-button",
+          "animations": [],
+          "type": "rect",
+          "props": {
+            "x": 128,
+            "y": 684.16,
+            "rotation": 0,
+            "opacity": 1,
+            "fill": "brand.colors.accent",
+            "stroke": "brand.colors.accent",
+            "strokeWidth": 0,
+            "width": 560.48,
+            "height": 82,
+            "radius": 41
+          }
+        },
+        {
+          "id": "fixture-4-scene-1-cta-button-copy",
+          "name": "CTA button copy",
+          "animations": [
+            {
+              "preset": "fade",
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 8, "value": 0.75 },
+                { "frame": 20, "easing": "ease-out", "value": 1 }
+              ]
+            }
+          ],
+          "type": "text",
+          "props": {
+            "x": 160,
+            "y": 704.16,
+            "rotation": 0,
+            "opacity": 1,
+            "text": "开始创作 / Create",
+            "color": "brand.colors.textPrimary",
+            "fontFamily": "Inter",
+            "fontSize": 34,
+            "fontWeight": 800,
+            "lineHeight": 1.16,
+            "letterSpacing": 0,
+            "textAlign": "start",
+            "maxWidth": 496.48
           }
         }
       ]
