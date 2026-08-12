@@ -73,7 +73,15 @@ importers:
         specifier: ^8.21.0
         version: 8.21.0
 
-  apps/render-worker: {}
+  apps/render-worker:
+    dependencies:
+      playwright:
+        specifier: 1.62.1
+        version: 1.62.1
+    devDependencies:
+      '@types/node':
+        specifier: 26.2.0
+        version: 26.2.0
 
   apps/web:
     dependencies:
