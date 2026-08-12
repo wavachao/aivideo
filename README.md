@@ -243,6 +243,7 @@ pnpm verify:release
 - [`docs/EXECUTION_SPEC.md`](docs/EXECUTION_SPEC.md)：固定技术栈、公开契约和工程完成标准。
 - [`docs/plans/README.md`](docs/plans/README.md)：四个里程碑、24 个任务的实施计划。
 - [`docs/evidence/m04-release.md`](docs/evidence/m04-release.md)：最终发布验收证据。
+- [`docs/evidence/real-deepseek-video.md`](docs/evidence/real-deepseek-video.md)：真实 DeepSeek、中文配音与完整 MP4 的无 mock 验收证据。
 - [`docs/evidence/known-limitations.md`](docs/evidence/known-limitations.md)：MVP 已知限制和明确非目标。
 - [`docs/follow-ups.md`](docs/follow-ups.md)：不阻塞发布的后续优化项。
 - [`AGENTS.md`](AGENTS.md)：贡献者和编码 Agent 必须遵守的协作契约。
