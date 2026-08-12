@@ -13,6 +13,9 @@ AI 驱动的结构化 SVG 信息视频工作台。SceneSVG 将中文或英文内
 - 导出 Project JSON、静态安全 SVG、PNG，以及服务端 MP4/WebM 渲染任务。
 - 使用严格 SVG 白名单、受控资产引用和 revision-safe AI patch 保护项目边界。
 - 预览和导出共用纯函数 frame evaluator，保证相同项目版本产生相同画面。
+- 可从真实 AI 分镜逐场景生成中文旁白，并导出带音轨的 H.264 MP4。
+- AI 通过 Provider 接口接入；DeepSeek 只是示例配置，可切换任意兼容 Chat Completions JSON 模式的模型与服务地址。
+- 提供 15 秒至 5 分钟的受控时长档位；旁白超出计划时会延长场景，不截断语句。
 
 ## 产品界面
 
@@ -59,6 +62,75 @@ pnpm --filter @scenesvg/web exec vite preview --host 127.0.0.1
 ```
 
 打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。
+
+## 生成带配音的完整视频
+
+### 1. 安装媒体工具
+
+完整生成需要 Chromium、FFmpeg、ffprobe 和一个语音 Provider。当前仓库内置 `edge-tts` 命令适配器，适合本地开发与验收：
+
+```bash
+pnpm exec playwright install chromium
+pipx install edge-tts==7.2.8
+
+ffmpeg -version
+ffprobe -version
+edge-tts --version
+```
+
+`edge-tts` 无需 API Key，但仓库不对其生产或商业授权作保证。正式发布前请完成许可证审查，或实现同一 `SpeechProvider` 接口接入已获授权的本地/云端语音服务。
+
+### 2. 配置模型
+
+复制环境变量模板，并只在本机 `.env` 中填写密钥：
+
+```bash
+cp .env.example .env
+```
+
+DeepSeek 示例：
+
+```dotenv
+AI_PROVIDER=openai-compatible
+AI_BASE_URL=https://api.deepseek.com
+AI_MODEL=deepseek-v4-flash
+AI_API_KEY=在本机填写新密钥
+
+SPEECH_PROVIDER=edge-command
+SPEECH_COMMAND=edge-tts
+SPEECH_VOICE=zh-CN-XiaoxiaoNeural
+```
+
+切换其他模型时，只需更改 `AI_BASE_URL`、`AI_MODEL` 和对应的 `AI_API_KEY`。兼容层使用标准 Chat Completions、JSON Object 输出，不发送 DeepSeek 专属参数。原生 Claude/Gemini 等不同协议可通过新增 `AiProvider` 适配器接入，不需要改故事、场景或渲染链路。
+
+密钥只在服务端进程内进入 `Authorization` 请求头，不写入 Project JSON、浏览器状态、报告或日志。不要把真实密钥提交到 Git、粘贴到 Issue 或聊天记录；一旦暴露应立即吊销并轮换。
+
+### 3. 一条命令生成
+
+仓库提供了一份中文演示脚本：
+
+```bash
+pnpm video:generate -- \
+  --script examples/scenesvg-demo.zh-CN.txt \
+  --output artifacts/generated-video \
+  --duration 30 \
+  --ratio 16:9 \
+  --style editorial \
+  --brand midnight
+```
+
+`--duration` 接受 1–300 秒；Web 界面提供 15、30、60、90 秒以及 2、3、5 分钟档位。命令完成后会得到：
+
+| 文件                    | 用途                                   |
+| ----------------------- | -------------------------------------- |
+| `video.mp4`             | 带中文旁白的最终 H.264/AAC 成片        |
+| `narration.wav`         | 按场景补齐并拼接的完整旁白             |
+| `story-plan.json`       | 经过 Schema 校验并归一化时长的故事结构 |
+| `project.json`          | 最终 Project Scene Graph 业务真源      |
+| `evidence/first.png` 等 | 首、中、尾帧验收证据                   |
+| `report.json`           | 帧数、媒体探测结果和视频 SHA-256       |
+
+生成流程为：真实模型 JSON → StoryPlan 校验 → 逐场景安全模板 → 逐场景配音与时长探测 → 共享 frame evaluator → Chromium 截帧 → FFmpeg 编码 → ffprobe 验收。模型输出的 SVG、HTML、CSS 或 JavaScript 始终不会被执行。
 
 ## 服务端开发
 
@@ -149,6 +221,7 @@ pnpm verify:release
 - Playwright：11/11，覆盖 Chromium 主流程和 WebKit 关键预览。
 - 安全：10 个恶意 SVG HTTP 上传全部拒绝；AI stale revision、越界 target 和 root tamper 全部拒绝。
 - 渲染：21 个 worker 集成测试及 2 个发布渲染测试通过。
+- 真实媒体链路：中文 TTS、Chromium 和 FFmpeg 无媒体 mock 验收通过；生成 1920×1080、30 fps、234 帧、7.8 秒的 H.264/AAC MP4，首中尾帧哈希互不相同。该测试使用确定性故事 Provider 隔离媒体边界；真实远端模型仍需本机密钥执行上面的命令。
 - 视觉：10 个 fixture × 5 个检查点，共 50 个批准像素哈希；311 个节点边界独立检查。
 - 性能：20 场景、150 节点、1,800 帧播放、100 个并发批次 API 请求和 60 秒 1080p H.264 实测通过预算。
 - 发布证据校验：`RELEASE_ACCEPTED fixtures=10 evidence=18`。
