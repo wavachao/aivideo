@@ -1,8 +1,35 @@
+<div align="center">
+
 # SceneSVG
 
-AI 驱动的结构化 SVG 信息视频工作台。SceneSVG 将中文或英文内容转换为可审阅的分镜和可逐层编辑的矢量场景，并通过同一套逐帧求值逻辑完成实时预览与确定性导出。
+**把脚本变成可审阅、可编辑、可复现的矢量信息视频。**
 
-> 当前版本：MVP P0 已完成，四个里程碑、24 个工程任务和发布验收门禁均已通过。
+SceneSVG 是一个 SVG-first 的 AI 视频工作台。它让模型负责叙事与内容选择，
+让经过校验的 Scene Graph、语义模板和确定性渲染系统守住画面质量。
+
+[![CI](https://github.com/wavachao/aivideo/actions/workflows/ci.yml/badge.svg)](https://github.com/wavachao/aivideo/actions/workflows/ci.yml)
+![Node](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-11.20-F69220?logo=pnpm&logoColor=white)
+![Status](https://img.shields.io/badge/status-MVP%20P0-success)
+
+[快速开始](#快速开始) · [生成完整视频](#生成带配音的完整视频) · [架构](#架构) · [质量验证](#质量验证) · [产品规格](PRODUCT_SPEC.md)
+
+</div>
+
+> **项目状态：** MVP P0 已完成。四个里程碑、24 个工程任务以及发布验收门均已落地；当前版本适合本地体验、工程验证和二次开发，生产部署边界见[已知限制](#已知限制)。
+
+## 为什么是 SceneSVG
+
+多数生成式视频工具把成片当作最终答案：一个数字改变、一个标题写错，往往意味着整段重生成。SceneSVG 把视频拆成可治理的结构化资产：
+
+| 传统生成式视频                     | SceneSVG                                           |
+| ---------------------------------- | -------------------------------------------------- |
+| 输出像素结果，局部修改成本高       | Scene Graph 是业务真源，文字、图形和动画可逐层编辑 |
+| 模型自由生成布局，质量和风格易漂移 | 模型只选择受控模板并填写经过 Schema 校验的 slot    |
+| 预览与导出可能走不同逻辑           | 预览和导出共用同一个 frame evaluator               |
+| 长旁白容易被截断或与画面错位       | 逐场景生成配音，按真实音频时长同步延长画面         |
+| 模型输出的主动内容可能带来安全风险 | 不执行模型生成的 SVG、HTML、CSS 或 JavaScript      |
 
 ## 核心能力
 
@@ -21,7 +48,7 @@ AI 驱动的结构化 SVG 信息视频工作台。SceneSVG 将中文或英文内
 
 桌面编辑器由场景导航、SVG 画布、属性面板和时间轴组成；窄屏模式保留预览、文案调整、场景排序和导出流程。
 
-Playwright 发布验收会生成桌面与窄屏截图：`test-results/web/m04-export-desktop.png` 和 `test-results/web/m04-export-narrow.png`。测试产物不会进入 Git；新克隆仓库需先运行 E2E 测试。
+Playwright 发布验收会生成桌面与窄屏截图。测试产物不会进入 Git；新克隆仓库运行 E2E 测试后，可在 `test-results/web/` 查看界面证据。
 
 ## 快速开始
 
@@ -40,8 +67,8 @@ Playwright 发布验收会生成桌面与窄屏截图：`test-results/web/m04-ex
 ### 启动本地编辑器
 
 ```bash
-git clone <repository-url> scenesvg
-cd scenesvg
+git clone git@github.com:wavachao/aivideo.git
+cd aivideo
 
 nvm use
 corepack enable
@@ -119,7 +146,22 @@ pnpm video:generate -- \
   --brand midnight
 ```
 
-`--duration` 接受 1–300 秒；Web 界面提供 15、30、60、90 秒以及 2、3、5 分钟档位。命令完成后会得到：
+`--duration` 接受 1–300 秒；Web 界面提供 15、30、60、90 秒以及 2、3、5 分钟档位。
+
+常用参数：
+
+| 参数            | 可选值 / 示例                  | 默认值                      | 说明                          |
+| --------------- | ------------------------------ | --------------------------- | ----------------------------- |
+| `--script`      | 文本文件路径                   | 必填                        | 50–8,000 字符的中文或英文脚本 |
+| `--output`      | `artifacts/my-video`           | `artifacts/generated-video` | 输出目录                      |
+| `--duration`    | `1`–`300`                      | `30`                        | 目标秒数；配音更长时自动延长  |
+| `--ratio`       | `16:9`、`9:16`、`1:1`          | `16:9`                      | 成片画幅                      |
+| `--style`       | `editorial`、`minimal`、`bold` | `editorial`                 | 视觉方向                      |
+| `--brand`       | `paper`、`midnight`、`cobalt`  | `midnight`                  | 品牌 token 预设               |
+| `--speech-rate` | `+8%`、`-5%`                   | `+0%`                       | 旁白语速                      |
+| `--language`    | `zh-CN`、`en-US`               | `zh-CN`                     | 分镜和语音语言                |
+
+命令完成后会得到：
 
 | 文件                    | 用途                                   |
 | ----------------------- | -------------------------------------- |
@@ -222,7 +264,7 @@ pnpm verify:release
 - 安全：10 个恶意 SVG HTTP 上传全部拒绝；AI stale revision、越界 target 和 root tamper 全部拒绝。
 - 渲染：21 个 worker 集成测试及 2 个发布渲染测试通过。
 - 真实媒体链路：中文 TTS、Chromium 和 FFmpeg 无媒体 mock 验收通过；生成 1920×1080、30 fps、234 帧、7.8 秒的 H.264/AAC MP4，首中尾帧哈希互不相同。该测试使用确定性故事 Provider 隔离媒体边界；真实远端模型仍需本机密钥执行上面的命令。
-- 视觉：10 个 fixture × 5 个检查点，共 50 个批准像素哈希；311 个节点边界独立检查。
+- 视觉：10 个 fixture × 5 个检查点，共 50 个批准像素哈希；566 个节点边界独立检查。
 - 性能：20 场景、150 节点、1,800 帧播放、100 个并发批次 API 请求和 60 秒 1080p H.264 实测通过预算。
 - 发布证据校验：`RELEASE_ACCEPTED fixtures=10 evidence=18`。
 
@@ -254,7 +296,37 @@ pnpm verify:release
 - Lottie、批量变量视频、评论、团队协作和公开 API 属于 P1/P2。
 - 手机端不提供完整时间轴编辑器。
 - 生产部署、认证、公网对象存储和同源网关配置由部署环境负责。
-- Web 生产主包当前为 593.83 kB，代码拆分已记录为 Post-MVP 优化项。
+- Web 生产主包当前约为 598 kB，代码拆分已记录为 Post-MVP 优化项。
+
+## 常见问题
+
+<details>
+<summary><strong>为什么生成 30 秒目标，最后的视频可能更长？</strong></summary>
+
+SceneSVG 不会为了命中目标秒数而截断旁白。系统会探测每个语音片段的真实时长，并同步延长对应场景，因此最终时长可能超过目标值。
+
+</details>
+
+<details>
+<summary><strong>只能使用 DeepSeek 吗？</strong></summary>
+
+不是。DeepSeek 只是 `.env.example` 中的示例。任何兼容 Chat Completions JSON 输出的服务都可以通过 `AI_BASE_URL`、`AI_MODEL` 和 `AI_API_KEY` 配置；不同协议通过 `AiProvider` 接口扩展。
+
+</details>
+
+<details>
+<summary><strong>为什么视频生成时 Chromium 无法启动？</strong></summary>
+
+先执行 `pnpm exec playwright install chromium`。Linux 容器还需要 Playwright 所需的系统库，并且必须允许 Chromium 启动和本地临时文件写入。
+
+</details>
+
+<details>
+<summary><strong>为什么 `edge-tts` 找不到？</strong></summary>
+
+确认命令已安装并可通过 `edge-tts --version` 运行；如果它不在默认 `PATH`，请在 `.env` 中把 `SPEECH_COMMAND` 设置为绝对路径。
+
+</details>
 
 ## 贡献约定
 
