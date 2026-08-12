@@ -93,7 +93,17 @@ const main = async () => {
   const aiProvider = new OpenAiCompatibleProvider(environment.ai);
   const speechProvider = new CommandSpeechProvider(environment.speech);
   const result = await generateVideo(
-    { script, ...args },
+    {
+      script,
+      ...args,
+      provenance: {
+        aiProvider: "openai-compatible",
+        aiBaseUrl: environment.ai.baseUrl,
+        aiModel: environment.ai.model,
+        speechProvider: "edge-command",
+        speechVoice: environment.speech.voice,
+      },
+    },
     {
       aiProvider,
       speechProvider,

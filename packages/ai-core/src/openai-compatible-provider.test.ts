@@ -107,6 +107,9 @@ describe("OpenAiCompatibleProvider", () => {
     expect(JSON.stringify(body)).not.toContain("provider-secret");
     expect(JSON.stringify(body)).toContain("JSON");
     expect(JSON.stringify(body)).toContain("ASCII IDs matching");
+    expect(JSON.stringify(body)).toContain(
+      "visualStructure must be exactly one available template ID",
+    );
   });
 
   it.each([

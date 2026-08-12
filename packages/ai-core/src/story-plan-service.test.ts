@@ -88,6 +88,29 @@ describe("StoryPlanService", () => {
     expect(plan.sourceFacts[0]?.needsVerification).toBe(true);
   });
 
+  it("maps descriptive visual structures to safe semantic template IDs", async () => {
+    const provider = new FakeAiProvider({
+      storyPlan: [
+        {
+          ...storyPlanProviderFixture,
+          scenes: storyPlanProviderFixture.scenes.map((scene) => ({
+            ...scene,
+            visualStructure: "中文视觉描述，不是可执行模板 ID",
+          })),
+        },
+      ],
+    });
+
+    const plan = await new StoryPlanService(provider).generate(
+      storyPlanRequestFixture,
+    );
+
+    expect(plan.scenes.map(({ visualStructure }) => visualStructure)).toEqual([
+      "hook-title",
+      "kpi",
+    ]);
+  });
+
   it.each([undefined, "not-json", { scenes: [] }])(
     "rejects malformed unknown output without retrying",
     async (output) => {

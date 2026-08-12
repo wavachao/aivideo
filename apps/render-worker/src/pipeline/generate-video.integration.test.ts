@@ -100,6 +100,13 @@ realMediaTest(
         style: "editorial",
         brandPreset: "midnight",
         speechRate: "+10%",
+        provenance: {
+          aiProvider: "scripted-test",
+          aiBaseUrl: "http://127.0.0.1",
+          aiModel: "real-media-fixture",
+          speechProvider: "edge-command",
+          speechVoice: "zh-CN-XiaoxiaoNeural",
+        },
       },
       {
         aiProvider: provider,

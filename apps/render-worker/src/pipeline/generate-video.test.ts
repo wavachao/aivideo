@@ -140,6 +140,13 @@ describe("generateVideo", () => {
         style: "editorial",
         brandPreset: "midnight",
         speechRate: "+0%",
+        provenance: {
+          aiProvider: "scripted-test",
+          aiBaseUrl: "http://127.0.0.1",
+          aiModel: "fixture-model",
+          speechProvider: "test-speech",
+          speechVoice: "fixture-voice",
+        },
       },
       {
         aiProvider,
@@ -184,5 +191,14 @@ describe("generateVideo", () => {
       "evidence/middle.png",
       "evidence/last.png",
     ]);
+    expect(report).toMatchObject({
+      generation: {
+        aiProvider: "scripted-test",
+        aiBaseUrl: "http://127.0.0.1",
+        aiModel: "fixture-model",
+        speechProvider: "test-speech",
+        speechVoice: "fixture-voice",
+      },
+    });
   });
 });

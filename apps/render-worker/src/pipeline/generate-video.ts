@@ -47,6 +47,13 @@ export interface GenerateVideoInput {
   readonly style: VisualStyle;
   readonly brandPreset: BrandPreset;
   readonly speechRate: string;
+  readonly provenance: {
+    readonly aiProvider: string;
+    readonly aiBaseUrl: string;
+    readonly aiModel: string;
+    readonly speechProvider: string;
+    readonly speechVoice: string;
+  };
 }
 
 interface CaptureFramesInput {
@@ -94,7 +101,10 @@ const assertInput = (input: GenerateVideoInput) => {
     input.script.length > 8_000 ||
     !Number.isFinite(input.durationSeconds) ||
     input.durationSeconds <= 0 ||
-    input.durationSeconds > 300
+    input.durationSeconds > 300 ||
+    Object.values(input.provenance).some(
+      (value) => value.trim().length === 0 || value.length > 200,
+    )
   )
     throw new Error("VIDEO_INPUT_INVALID");
 };
@@ -290,6 +300,7 @@ export const generateVideo = async (
             videoSha256: await sha256File(videoPath),
             totalFrames: captured.totalFrames,
             fps: project.fps,
+            generation: input.provenance,
             probe,
             evidenceFrames: evidenceFramePaths.map((path) =>
               relative(input.outputDirectory, path).split(sep).join("/"),
